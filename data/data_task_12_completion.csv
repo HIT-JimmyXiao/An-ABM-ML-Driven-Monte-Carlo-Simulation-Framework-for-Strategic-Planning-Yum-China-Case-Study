@@ -1,0 +1,13 @@
+﻿task_id,task_name,primary_files,model_use,status,note
+1,真实官方经营面板,raw_yum_china_official_panel_extended.csv,ML validity / ABM calibration,completed,主模型入口已整理到 model_ready；真实原始证据保留到 raw/intermediate，模拟字段有 truth-level 标记。
+2,股价市场数据,raw_yumc_stock_daily.csv; derived_yumc_stock_quarterly.csv,ML external signal,completed,主模型入口已整理到 model_ready；真实原始证据保留到 raw/intermediate，模拟字段有 truth-level 标记。
+3,省市年度门店面板,model_ready/master_city_brand_year_panel.csv,ABM / ML / generation shared base,completed,主模型入口已整理到 model_ready；真实原始证据保留到 raw/intermediate，模拟字段有 truth-level 标记。
+4,ABM最新城市品牌表,model_ready/model_input_abm_city_brand_panel.csv,ABM-PLPS simulation,completed,主模型入口已整理到 model_ready；真实原始证据保留到 raw/intermediate，模拟字段有 truth-level 标记。
+5,ML季度训练表,model_ready/model_input_ml_training_panel.csv,ML/DL baseline,completed,主模型入口已整理到 model_ready；真实原始证据保留到 raw/intermediate，模拟字段有 truth-level 标记。
+6,生成模型情景表,model_ready/model_input_generation_scenarios.csv,scenario generation / Monte Carlo,completed,主模型入口已整理到 model_ready；真实原始证据保留到 raw/intermediate，模拟字段有 truth-level 标记。
+7,情景参数表,model_ready/model_input_generation_scenario_parameters.csv,strategy control variables,completed,主模型入口已整理到 model_ready；真实原始证据保留到 raw/intermediate，模拟字段有 truth-level 标记。
+8,宏观城市/省份/全国数据,raw_city_macro_2024.csv; raw_province_gdp_per_capita_2024.csv; raw_china_national_gdp_2000_2025.csv,feature controls,completed,主模型入口已整理到 model_ready；真实原始证据保留到 raw/intermediate，模拟字段有 truth-level 标记。
+9,竞品快照,raw_competitor_market_snapshot.csv,competition features,completed,主模型入口已整理到 model_ready；真实原始证据保留到 raw/intermediate，模拟字段有 truth-level 标记。
+10,来源登记,source_register.csv,source defense,completed,主模型入口已整理到 model_ready；真实原始证据保留到 raw/intermediate，模拟字段有 truth-level 标记。
+11,数据目录索引,data_catalog.csv,file navigation,completed,主模型入口已整理到 model_ready；真实原始证据保留到 raw/intermediate，模拟字段有 truth-level 标记。
+12,质量报告,data_quality_report.csv,missingness and use boundary,completed,主模型入口已整理到 model_ready；真实原始证据保留到 raw/intermediate，模拟字段有 truth-level 标记。

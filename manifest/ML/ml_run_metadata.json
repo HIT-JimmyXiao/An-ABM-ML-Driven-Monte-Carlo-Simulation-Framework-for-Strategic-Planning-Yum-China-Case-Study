@@ -1,0 +1,19 @@
+{
+  "module": "ML baseline",
+  "input_rows": 29,
+  "prediction_rows": 188,
+  "targets": [
+    "total_revenues_usd_m",
+    "operating_profit_usd_m",
+    "op_margin_pct",
+    "restaurant_margin_pct",
+    "same_store_sales_growth_pct"
+  ],
+  "report": "C:\\Users\\jimmy\\Desktop\\大三资料\\大三资料下\\战略与商业智能\\final\\manifest\\ML\\ml_baseline_report.md",
+  "figures": [
+    "C:\\Users\\jimmy\\Desktop\\大三资料\\大三资料下\\战略与商业智能\\final\\manifest\\ML\\figures\\ml_rolling_actual_vs_predicted.png",
+    "C:\\Users\\jimmy\\Desktop\\大三资料\\大三资料下\\战略与商业智能\\final\\manifest\\ML\\figures\\ml_backtest_rmse.png",
+    "C:\\Users\\jimmy\\Desktop\\大三资料\\大三资料下\\战略与商业智能\\final\\manifest\\ML\\figures\\ml_observed_data_coverage.png",
+    "C:\\Users\\jimmy\\Desktop\\大三资料\\大三资料下\\战略与商业智能\\final\\manifest\\ML\\figures\\ml_feature_importance.png"
+  ]
+}

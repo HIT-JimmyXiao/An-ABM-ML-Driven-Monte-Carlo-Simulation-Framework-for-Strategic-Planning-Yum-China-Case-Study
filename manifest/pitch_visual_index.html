@@ -1,0 +1,1861 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>百胜中国 BI 战略沙盘 | Yum China</title>
+  <script src="../template/echarts-master/dist/echarts.min.js"></script>
+  <script src="../template/echarts-master/test/data/map/js/china.js"></script>
+  <script src="./dashboard/sandbox_data.js"></script>
+  <style>
+    :root {
+      --bg: #e9edf1;
+      --panel: #ffffff;
+      --ink: #0f1923;
+      --muted: #5a6472;
+      --line: #dde3eb;
+      --soft: #f6f8fb;
+      --kfc: #c92f34;
+      --kfc-dark: #8b1d22;
+      --ph: #2e6fa3;
+      --teal: #0d7a6e;
+      --amber: #a86c18;
+      --violet: #5b3ea6;
+      --graphite: #15202c;
+      --shadow-xs: 0 1px 3px rgba(15,25,38,0.06), 0 0 0 1px rgba(15,25,38,0.04);
+      --shadow: 0 4px 18px rgba(15,25,38,0.09);
+      --shadow-lg: 0 14px 44px rgba(15,25,38,0.14);
+      --radius: 8px;
+      --radius-sm: 6px;
+      --trans: 0.15s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Aptos", "Segoe UI", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 24px;
+      background: rgba(255,255,255,0.92);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+    }
+    .brand-title h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0;
+      background: linear-gradient(120deg, var(--ink) 40%, #3a506b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .brand-title p { margin: 4px 0 0; color: var(--muted); font-size: 11.5px; }
+    .run-meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--ink);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .command-hero {
+      min-height: 238px;
+      margin: 14px 14px 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.7);
+      background:
+        linear-gradient(100deg, rgba(10,16,24,0.95) 0%, rgba(10,16,24,0.76) 38%, rgba(10,16,24,0.22) 72%),
+        url("./dashboard/assets/kfc_strategy_command_banner.png") center right / cover no-repeat;
+      color: #fff;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: minmax(420px, 1.2fr) minmax(330px, 0.8fr);
+      gap: 20px;
+      align-items: end;
+      padding: 24px 28px;
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 10.5px;
+      color: #f5caca;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .command-copy h2 { margin: 0; font-size: 31px; line-height: 1.14; max-width: 740px; font-weight: 800; letter-spacing: 0; }
+    .command-copy p { margin: 10px 0 0; color: rgba(255,255,255,0.78); line-height: 1.55; max-width: 720px; font-size: 13px; }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(96px, 1fr));
+      gap: 8px;
+      margin-top: 20px;
+      max-width: 720px;
+    }
+    .hero-metric {
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.07);
+      border-radius: 8px;
+      padding: 12px 14px;
+      min-height: 68px;
+      backdrop-filter: blur(8px);
+      transition: background var(--trans);
+    }
+    .hero-metric:hover { background: rgba(255,255,255,0.12); }
+    .hero-metric label { display: block; color: rgba(255,255,255,0.56); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .hero-metric strong { display: block; margin-top: 7px; font-size: 24px; font-weight: 800; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+    .evidence-stack { align-self: stretch; display: grid; gap: 7px; align-content: end; }
+    .evidence-card {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      padding: 10px 12px;
+      backdrop-filter: blur(12px);
+      border-left-width: 3px;
+      transition: background var(--trans);
+    }
+    .evidence-card:hover { background: rgba(255,255,255,0.15); }
+    .evidence-card.ev-abm { border-left-color: #2dd4c0; }
+    .evidence-card.ev-ml  { border-left-color: #f6ad55; }
+    .evidence-card.ev-mc  { border-left-color: #b794f4; }
+    .evidence-card b { display: block; font-size: 11.5px; margin-bottom: 4px; color: #fff; font-weight: 800; }
+    .evidence-card span { color: rgba(255,255,255,0.72); font-size: 11px; line-height: 1.45; display: block; }
+    .shell {
+      display: grid;
+      grid-template-columns: 232px minmax(700px, 1fr) 320px;
+      gap: 12px;
+      padding: 12px 14px 14px;
+      min-height: calc(100vh - 318px);
+    }
+    aside, .panel, .kpi, .model-lane {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-xs);
+      transition: box-shadow var(--trans);
+    }
+    .panel:hover { box-shadow: var(--shadow); }
+    aside { padding: 14px; align-self: start; position: sticky; top: 76px; }
+    .section-title {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      margin: 0 0 8px;
+    }
+    .control-group { margin-bottom: 14px; }
+    .segmented { display: grid; gap: 5px; }
+    button, select {
+      font: inherit;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      min-height: 36px;
+      transition: all var(--trans);
+    }
+    button { cursor: pointer; text-align: left; padding: 7px 10px; font-size: 12.5px; font-weight: 500; }
+    button:hover { background: #eef2f7; border-color: #c0ccd8; }
+    button.active {
+      border-color: var(--kfc);
+      background: rgba(201, 47, 52, 0.07);
+      color: var(--kfc-dark);
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px rgba(201,47,52,0.2);
+    }
+    .brand-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .brand-toggle button { text-align: center; font-weight: 600; }
+    select { width: 100%; padding: 0 10px; cursor: pointer; }
+    .year-control {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+    .play-btn {
+      text-align: center;
+      padding: 0 10px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--graphite);
+      border-color: var(--graphite);
+    }
+    .play-btn.active { background: var(--kfc); border-color: var(--kfc); color: #fff; box-shadow: none; }
+    input[type="range"] { width: 100%; accent-color: var(--kfc); cursor: pointer; }
+    .year-ticks {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .year-tick {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      text-align: center;
+      padding: 4px 0;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .year-tick.active { color: var(--kfc-dark); border-color: rgba(201,47,52,0.45); background: rgba(201,47,52,0.07); font-weight: 800; }
+    .small-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin: 7px 0 0; }
+    main { display: grid; gap: 12px; min-width: 0; }
+    .model-lanes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .model-lane {
+      position: relative;
+      overflow: hidden;
+      padding: 13px 15px 14px;
+      min-height: 112px;
+      border-top-width: 0;
+      border-left-width: 4px;
+      border-left-style: solid;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.98), rgba(246,248,251,0.94)),
+        radial-gradient(circle at 100% 0, rgba(201,47,52,0.09), transparent 38%);
+    }
+    .model-lane::after {
+      content: "";
+      position: absolute;
+      right: -36px;
+      top: -42px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: rgba(15,25,35,0.045);
+      pointer-events: none;
+    }
+    .lane-abm { border-left-color: var(--teal); }
+    .lane-ml  { border-left-color: var(--amber); }
+    .lane-mc  { border-left-color: var(--violet); }
+    .lane-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+    .lane-top b { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
+    .lane-badge { color: #fff; background: var(--graphite); border-radius: 20px; padding: 4px 9px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+    .badge-abm { background: var(--teal); }
+    .badge-ml  { background: var(--amber); }
+    .badge-mc  { background: var(--violet); }
+    .model-lane p { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .model-lane strong { display: block; color: var(--ink); font-size: 12.5px; font-weight: 700; line-height: 1.45; }
+    .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .kpi {
+      position: relative;
+      overflow: hidden;
+      padding: 14px 14px 13px;
+      min-height: 98px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--kfc);
+    }
+    .kpi::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      bottom: -38px;
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      background: rgba(201,47,52,0.055);
+      pointer-events: none;
+    }
+    .kpi:nth-child(3)::before,
+    .kpi:nth-child(4)::before { background: var(--teal); }
+    .kpi label {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.075em;
+      white-space: nowrap;
+    }
+    .kpi strong {
+      position: relative;
+      z-index: 1;
+      display: block;
+      font-size: 27px;
+      line-height: 1.05;
+      font-weight: 850;
+      margin-top: 8px;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi span { position: relative; z-index: 1; display: block; margin-top: 6px; color: var(--muted); font-size: 10.5px; line-height: 1.25; }
+    .map-panel {
+      padding: 15px;
+      min-height: 610px;
+      position: relative;
+      background: linear-gradient(135deg, #101c27, #1b2a38 55%, #0f1a23);
+      color: #fff;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .map-panel::before {
+      content: "";
+      position: absolute;
+      inset: -24% -12% auto auto;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45,212,192,0.22), rgba(45,212,192,0));
+      pointer-events: none;
+    }
+    .map-panel > * { position: relative; z-index: 1; }
+    .panel { padding: 14px; min-width: 0; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .map-panel .panel-head { border-bottom-color: rgba(255,255,255,0.12); }
+    .panel-head h2 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0; }
+    .panel-head p { margin: 0; color: var(--muted); font-size: 11.5px; }
+    .map-panel .panel-head p { color: rgba(255,255,255,0.55); }
+    .map-panel .panel-head h2 { font-size: 17px; }
+    #chinaMap { height: 548px; width: 100%; }
+    .bottom-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; }
+    .chart { height: 280px; width: 100%; }
+    .frontier-panel { padding: 16px; }
+    .frontier-chart { height: 360px; }
+    .time-panel { padding: 16px; }
+    .time-chart { height: 300px; }
+    .chain-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin: 4px 0 12px;
+    }
+    .chain-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      padding: 11px 12px;
+      min-height: 106px;
+      position: relative;
+      overflow: hidden;
+    }
+    .chain-card::after {
+      content: "";
+      position: absolute;
+      right: -7px;
+      top: 42px;
+      width: 14px;
+      height: 14px;
+      border-top: 1px solid #c7d0dc;
+      border-right: 1px solid #c7d0dc;
+      transform: rotate(45deg);
+      background: var(--soft);
+      z-index: 2;
+    }
+    .chain-card:last-child::after { display: none; }
+    .chain-card label { display: block; color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+    .chain-card b { display: block; margin-top: 6px; font-size: 18px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+    .chain-card span { display: block; margin-top: 4px; color: var(--muted); font-size: 11.5px; line-height: 1.35; }
+    .chain-card.hot { border-color: rgba(201,47,52,0.32); background: rgba(201,47,52,0.06); }
+    .chain-card.cool { border-color: rgba(13,122,110,0.28); background: rgba(13,122,110,0.06); }
+    .frontier-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 6px 0 10px;
+    }
+    .frontier-chip {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      padding: 10px 12px;
+      min-height: 68px;
+      transition: background var(--trans);
+    }
+    .frontier-chip:hover { background: #eef2f7; }
+    .frontier-chip label { display: block; color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+    .frontier-chip b { display: block; margin-top: 5px; font-size: 14.5px; font-weight: 700; color: var(--ink); letter-spacing: 0; }
+    .frontier-chip span { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .right-stack { display: grid; gap: 12px; align-content: start; }
+    .decision-panel {
+      background: linear-gradient(135deg, #fff9f7 0%, #fff2ef 100%);
+      border-color: #f1c0c0;
+    }
+    .decision-panel h3 { margin: 0; font-size: 20px; color: var(--kfc-dark); font-weight: 800; letter-spacing: 0; }
+    .decision-panel p { margin: 8px 0 0; color: #5f2e30; line-height: 1.6; font-size: 13px; }
+    .role-list { display: grid; gap: 6px; margin-top: 10px; }
+    .role-row {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all var(--trans);
+    }
+    .role-row:hover { background: var(--soft); border-color: #c0ccd8; }
+    .role-row.active { border-color: var(--kfc); background: rgba(201,47,52,0.05); box-shadow: inset 0 0 0 1px rgba(201,47,52,0.18); }
+    .role-row b { display: block; font-size: 11.5px; color: var(--kfc-dark); font-weight: 700; }
+    .role-row span { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .team-list { display: grid; gap: 7px; }
+    .team-row {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      padding: 9px 11px;
+    }
+    .team-row b { display: block; font-size: 12px; color: var(--ink); }
+    .team-row span { display: block; margin-top: 3px; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+    .ranking-list { display: grid; gap: 6px; }
+    .rank-row {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      cursor: pointer;
+      transition: all var(--trans);
+    }
+    .rank-row:hover { background: #eef2f7; border-color: #c0ccd8; }
+    .rank-row.active { border-color: var(--kfc); background: rgba(201,47,52,0.06); box-shadow: inset 0 0 0 1px rgba(201,47,52,0.18); }
+    .rank-num { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; background: var(--line); color: var(--ink); flex-shrink: 0; }
+    .rank-row.active .rank-num { background: var(--kfc); color: #fff; }
+    .rank-row b { color: var(--kfc); }
+    .rank-row small { color: var(--muted); display: block; margin-top: 2px; line-height: 1.4; font-size: 11px; }
+    .local-note {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .agreement-list { display: grid; gap: 7px; }
+    .agreement-row {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      padding: 10px 11px;
+      display: grid;
+      gap: 5px;
+    }
+    .agreement-row.agreement { border-color: rgba(13,122,110,0.28); background: rgba(13,122,110,0.06); }
+    .agreement-row.divergence { border-color: rgba(183,121,31,0.35); background: rgba(183,121,31,0.08); }
+    .agreement-row.near { border-color: #d8dee9; }
+    .agreement-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .agreement-top b { font-size: 12px; color: var(--ink); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rank-pair { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .agreement-row span { color: var(--muted); font-size: 11.3px; line-height: 1.45; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+    th { color: var(--muted); font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; background: var(--soft); }
+    tr:hover td { background: #f4f8fc; }
+    .footer-note { padding: 14px 20px 28px; color: var(--muted); font-size: 12px; line-height: 1.7; background: var(--soft); border-top: 1px solid var(--line); }
+    .footer-note code { background: #e8ecf1; padding: 1px 5px; border-radius: 4px; font-size: 11px; font-family: "SF Mono","Fira Code","Consolas",monospace; }
+    details.detail-drawer,
+    details.side-more {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+    details.detail-drawer > summary,
+    details.side-more > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      color: var(--graphite);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    details.detail-drawer > summary::-webkit-details-marker,
+    details.side-more > summary::-webkit-details-marker { display: none; }
+    details.detail-drawer > summary::after,
+    details.side-more > summary::after { content: '+'; color: var(--muted); font-size: 16px; line-height: 1; }
+    details.detail-drawer[open] > summary::after,
+    details.side-more[open] > summary::after { content: '-'; }
+    .detail-drawer-body,
+    .side-more-body { display: grid; gap: 12px; padding: 0 12px 12px; }
+    .drawer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .drawer-grid .chain-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .drawer-grid .frontier-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .detail-drawer .panel,
+    .side-more-body .panel { box-shadow: none; }
+    @media (max-width: 1280px) {
+      .command-hero { grid-template-columns: 1fr; }
+      .shell { grid-template-columns: 256px 1fr; }
+      .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .right-stack { grid-column: 1 / -1; grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 920px) {
+      header { height: auto; padding: 12px 14px; align-items: flex-start; flex-direction: column; }
+      .command-hero { margin: 8px; padding: 18px; min-height: 340px; }
+      .command-copy h2 { font-size: 22px; }
+      .hero-metrics, .model-lanes, .kpis, .bottom-grid, .right-stack, .frontier-summary, .chain-grid, .drawer-grid { grid-template-columns: 1fr; }
+      .chain-card::after { display: none; }
+      .shell { grid-template-columns: 1fr; padding: 8px; }
+      aside { position: static; }
+      #chinaMap { height: 430px; }
+    }
+
+    /* ── Scenario button color accents ── */
+    button[data-scenario] { position: relative; overflow: hidden; }
+    button[data-scenario]::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--scenario-color, transparent);
+      opacity: 0;
+      transition: opacity var(--trans);
+    }
+    button[data-scenario]:hover::before,
+    button[data-scenario].active::before { opacity: 1; }
+    button[data-scenario].active {
+      border-color: var(--scenario-color, var(--kfc));
+      background: color-mix(in srgb, var(--scenario-color, var(--kfc)) 8%, white);
+      color: color-mix(in srgb, var(--scenario-color, var(--kfc)) 80%, #0f1923);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--scenario-color, var(--kfc)) 22%, transparent);
+    }
+
+    /* ── KPI value color coding ── */
+    .kpi strong.val-pos { color: var(--teal); }
+    .kpi strong.val-neg { color: var(--kfc); }
+    .kpi strong.val-neutral { color: var(--ink); }
+    .kpi strong.val-pos::after { content: ' ↑'; font-size: 14px; opacity: 0.6; }
+    .kpi strong.val-neg::after { content: ' ↓'; font-size: 14px; opacity: 0.6; }
+    .kpi-bar-wrap { margin-top: 5px; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+    .kpi-bar { height: 100%; border-radius: 2px; background: var(--teal); transition: width 0.45s ease; }
+    .kpi-bar.neg { background: var(--kfc); }
+    /* Subtle accent on positive KPI cards */
+    .kpi:has(strong.val-pos) { border-left: 3px solid rgba(13,122,110,0.4); }
+    .kpi:has(strong.val-neg) { border-left: 3px solid rgba(201,47,52,0.4); }
+
+    /* ── Score bars in ranking ── */
+    .rank-score-wrap { display: flex; align-items: center; gap: 7px; }
+    .rank-bar-bg { flex: 1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; min-width: 36px; }
+    .rank-bar { height: 100%; border-radius: 2px; background: var(--teal); transition: width 0.4s ease; }
+    .rank-row.active .rank-bar { background: var(--kfc); }
+    .rank-row b { color: var(--ink); }
+    /* Gold rank-#1 badge */
+    .rank-row:first-child .rank-num { background: #c49a22; color: #fff; box-shadow: 0 0 0 2px rgba(196,154,34,0.28); }
+    .rank-row:first-child { border-left: 3px solid #c49a22; }
+
+    /* ── Hero metric enhancements ── */
+    .hero-metric { position: relative; }
+    .hero-metric label { letter-spacing: 0.1em; }
+    .hero-metric strong { color: #fff; }
+    .hero-delta {
+      display: block;
+      font-size: 10px;
+      color: rgba(255,255,255,0.52);
+      margin-top: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Model lane upgrade ── */
+    .model-lane { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .model-lane:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+    /* ── Animated number flash on update ── */
+    @keyframes numPop {
+      0% { opacity: 0.4; transform: scale(0.93); }
+      60% { opacity: 1; transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .num-pop { animation: numPop 0.32s ease both; }
+
+    /* ── Agreement row status icons ── */
+    .agreement-row.agreement::before { content: '✓ '; color: var(--teal); font-weight: 800; font-size: 11px; }
+    .agreement-row.divergence::before { content: '△ '; color: var(--amber); font-weight: 800; font-size: 11px; }
+
+    /* ── Command hero headline emphasis ── */
+    .command-copy h2 span.hl { color: #ffd87a; }
+
+    /* ── Pill tag variations ── */
+    .pill.pill-abm { border-color: rgba(13,122,110,0.4); color: var(--teal); background: rgba(13,122,110,0.07); }
+    .pill.pill-ml  { border-color: rgba(168,108,24,0.4); color: var(--amber); background: rgba(168,108,24,0.07); }
+    .pill.pill-mc  { border-color: rgba(91,62,166,0.4); color: var(--violet); background: rgba(91,62,166,0.07); }
+
+    /* ── Decision panel accent bar ── */
+    .decision-panel { border-top: 4px solid var(--kfc); }
+    .decision-panel.ph-mode { border-top-color: var(--ph); }
+
+    /* ── Section divider label ── */
+    .section-title { display: flex; align-items: center; gap: 6px; }
+    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+    /* ── Chain card icon indicators ── */
+    .chain-card.hot { border-left: 3px solid rgba(201,47,52,0.55); }
+    .chain-card.cool { border-left: 3px solid rgba(13,122,110,0.45); }
+
+    /* ── Trim verbose explanatory text ── */
+    .chain-card span { display: none; }
+    .frontier-chip span { display: none; }
+    .model-lane p + p { display: none; }
+    .agreement-row > span { display: none; }
+
+    /* ── Compact chain cards now that text is gone ── */
+    .chain-card { min-height: 72px; padding: 9px 11px; }
+    .chain-card b { font-size: 16px; }
+
+    /* ── Compact frontier chips ── */
+    .frontier-chip { min-height: 48px; padding: 8px 11px; }
+
+    /* ── Smooth scroll ── */
+    html { scroll-behavior: smooth; }
+
+    /* ── Footer branding ── */
+    .footer-note { border-left: none; padding-left: 20px; }
+
+    /* ── Premium polish (v2026-06-24) ── */
+    .kpi { transition: box-shadow var(--trans), transform var(--trans); }
+    .kpi:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+    .hero-metric { background: linear-gradient(165deg, rgba(255,255,255,0.11), rgba(255,255,255,0.045)); }
+    .hero-metric::after {
+      content: '';
+      position: absolute;
+      left: 14px; right: 14px; top: 0;
+      height: 2px;
+      border-radius: 0 0 2px 2px;
+      background: linear-gradient(90deg, rgba(255,216,122,0.85), rgba(255,216,122,0));
+    }
+    .panel-head h2 { letter-spacing: -0.01em; }
+    .rank-row, .role-row, .frontier-chip { transition: background var(--trans), border-color var(--trans), transform var(--trans); }
+    .rank-row:hover, .role-row:hover { transform: translateX(2px); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-title">
+      <h1>百胜中国 BI 战略沙盘</h1>
+      <p>ABM-PLPS 因果仿真 · ML 方向性验证 · Monte Carlo 情景生成 | Yum China</p>
+    </div>
+    <div class="run-meta">
+      <span class="pill pill-abm">ABM 800 agents</span>
+      <span class="pill pill-ml">ML DA 88.9%</span>
+      <span class="pill pill-mc">MC 9,600 scenarios</span>
+      <span class="pill">v2026-06-21</span>
+    </div>
+  </header>
+
+  <section class="command-hero">
+    <div class="command-copy">
+      <p class="eyebrow">Primary strategic recommendation</p>
+      <h2 id="heroTitle">组合 BI 战略作为主线</h2>
+      <p id="heroSubtitle">AI store ops、会员个性化、下沉加盟与 Pizza Hut ownership option 需要被放在同一套沙盘里比较。</p>
+      <div class="hero-metrics">
+        <div class="hero-metric"><label>Revenue lift</label><strong id="heroRevenue">--</strong></div>
+        <div class="hero-metric"><label>Margin lift</label><strong id="heroMargin">--</strong></div>
+        <div class="hero-metric"><label>Success rate</label><strong id="heroSuccess">--</strong></div>
+        <div class="hero-metric"><label>Strategy score</label><strong id="heroScore">--</strong></div>
+      </div>
+    </div>
+    <div id="heroEvidence" class="evidence-stack"></div>
+  </section>
+
+  <div class="shell">
+    <aside>
+      <div class="control-group">
+        <p class="section-title">Scenario</p>
+        <div id="scenarioButtons" class="segmented"></div>
+      </div>
+      <div class="control-group">
+        <p class="section-title">Brand</p>
+        <div class="brand-toggle">
+          <button id="brandKFC" class="active">KFC</button>
+          <button id="brandPH">Pizza Hut</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <p class="section-title">Time</p>
+        <div class="year-control">
+          <button id="playButton" class="play-btn">Play</button>
+          <input id="yearSlider" type="range" min="2026" max="2028" step="1" value="2028">
+          <div id="yearTicks" class="year-ticks"></div>
+        </div>
+        <p id="yearStatus" class="small-note">2028 terminal state</p>
+      </div>
+      <div class="control-group">
+        <p class="section-title">Map Metric</p>
+        <select id="metricSelect">
+          <option value="interaction_intensity">年度涌现强度</option>
+          <option value="total_store_count">门店规模</option>
+          <option value="revenue_cny_b">城市收入 proxy</option>
+          <option value="store_success_probability">成功概率</option>
+          <option value="op_margin_pct">OP margin</option>
+          <option value="competition_pressure">竞争压力</option>
+          <option value="consumer_trust_index">消费者信任</option>
+          <option value="delivery_control_index">自营履约控制</option>
+        </select>
+        <p class="small-note">省级底色 · 城市点 · 非门店 GPS</p>
+      </div>
+      <div class="control-group">
+        <p class="section-title">Architecture</p>
+        <p id="architectureNote" class="small-note">Mesa ABM-PLPS · 400 agents</p>
+      </div>
+    </aside>
+
+    <main>
+      <section id="modelLanes" class="model-lanes"></section>
+
+      <section class="kpis">
+        <div class="kpi"><label>Revenue Lift</label><strong id="kpiRevenueLift">--</strong><span id="kpiRevenueSpan">selected year vs baseline</span></div>
+        <div class="kpi"><label>OP Margin Lift</label><strong id="kpiMarginLift">--</strong><span id="kpiMarginSpan">margin delta in pp</span></div>
+        <div class="kpi"><label>Store Success</label><strong id="kpiSuccess">--</strong><span>weighted ABM probability</span></div>
+        <div class="kpi"><label>Trust Index</label><strong id="kpiStores">--</strong><span>consumer-pool mean</span></div>
+        <div class="kpi"><label>Composite Score</label><strong id="kpiScore">--</strong><span>revenue · margin · success</span></div>
+      </section>
+
+      <section class="panel map-panel">
+        <div class="panel-head">
+          <div>
+            <h2>中国城市-品牌战略沙盘地图</h2>
+            <p id="mapSubtitle">--</p>
+          </div>
+          <p>省级底色=指标强弱，城市点=门店密度，光圈=重点 agent</p>
+        </div>
+        <div id="chinaMap"></div>
+      </section>
+
+      <details class="detail-drawer">
+        <summary>展开模型图表：ABM 链条 · MC 前沿 · 年度轨迹 · 城市 agent</summary>
+        <div class="detail-drawer-body">
+          <section class="drawer-grid">
+            <div class="panel time-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>ABM 年度涌现链条</h2>
+                  <p id="timeSubtitle">竞争者行动 → 消费者反馈 → Yum 响应 → 绩效结果</p>
+                </div>
+                <p id="timeMechanism">--</p>
+              </div>
+              <div id="emergenceChain" class="chain-grid"></div>
+              <div id="flowChart" class="chart time-chart"></div>
+            </div>
+
+            <div class="panel frontier-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Monte Carlo 风险-收益前沿</h2>
+                  <p id="frontierSubtitle">均值点 + 10%-90% 不确定性区间</p>
+                </div>
+                <p>横轴=收入增长，纵轴=OP margin，点大小=推荐分</p>
+              </div>
+              <div id="frontierSummary" class="frontier-summary"></div>
+              <div id="frontierChart" class="chart frontier-chart"></div>
+            </div>
+          </section>
+
+          <section class="bottom-grid">
+            <div class="panel">
+              <div class="panel-head"><h2>2026-2028 策略轨迹</h2><p>ABM yearly simulation</p></div>
+              <div id="trendChart" class="chart"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>重点城市 agent</h2><p>Top by store count</p></div>
+              <table id="cityTable"></table>
+            </div>
+          </section>
+
+          <section class="panel emergence-panel">
+            <div class="panel-head">
+              <div>
+                <h2>宏观涌现 ABM 机制</h2>
+                <p id="emergenceSubtitle">agent interaction dynamics</p>
+              </div>
+              <p>竞争者降价 · 消费者效用迁移 · Yum 响应 · 监管冲击</p>
+            </div>
+            <div id="emergenceSummary" class="frontier-summary"></div>
+            <div id="emergenceChart" class="chart"></div>
+          </section>
+        </div>
+      </details>
+    </main>
+
+    <section class="right-stack">
+      <div class="panel decision-panel">
+        <div class="panel-head"><h2>战略主次</h2><p id="decisionRole">--</p></div>
+        <h3 id="decisionHeadline">--</h3>
+        <p id="decisionLogic">--</p>
+        <div id="roleList" class="role-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>策略排名</h2><p>2028 vs baseline</p></div>
+        <div id="rankingList" class="ranking-list"></div>
+        <div class="local-note">收入为城市门店代理估算（bn CNY proxy），不等于官方财报预测；本栏用于比较 lift%、margin lift 和策略排序。</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>模型一致性</h2><p>ABM rank vs Monte Carlo rank</p></div>
+        <div id="agreementList" class="agreement-list"></div>
+      </div>
+      <details class="side-more">
+        <summary>更多验证</summary>
+        <div class="side-more-body">
+          <div class="panel">
+            <div class="panel-head"><h2>PLPS 雷达</h2><p>Point / Line / Plane / Solid</p></div>
+            <div id="plpsRadar" class="chart"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>ML 有效性分层</h2><p>validity tier + RMSE vs naive + DA</p></div>
+            <div id="mlChart" class="chart"></div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <div class="footer-note">
+    使用边界：历史 validity 只使用 <code>*_observed_flag=1</code> 的官方目标（29 季度行）；ABM 与 Monte Carlo 是战略情景仿真，不是市场预测。ABM 参数是固定战略规则，历史校验只验证 2023–2025 留出期方向信号，不把规则训练成 ML。
+    ABM 收入绝对值为城市门店代理口径（bn CNY proxy），不等于 YUMC 官方财报预测；展示和答辩优先使用 lift%、排序、p10/p50/p90 和机制链条。ML 使用 validity tier，SSSG 和极小窗口指标不能被包装成强验证。
+  </div>
+
+  <script>
+    const DATA = window.KFC_SANDBOX_DATA;
+    const brandColors = {'KFC': '#d43a3f', 'Pizza Hut': '#3b83b8'};
+    const metricLabels = {
+      interaction_intensity: '年度涌现强度',
+      total_store_count: '门店规模',
+      revenue_cny_b: '城市收入 proxy',
+      store_success_probability: '成功概率',
+      op_margin_pct: 'OP margin',
+      competition_pressure: '竞争压力',
+      ai_capability: 'AI 能力',
+      market_share: '市场份额',
+      competitor_market_share: '竞争者份额',
+      competitor_price_index: '竞争者价格指数',
+      competitor_price_war_city_share: '竞争者价格战',
+      competitor_local_value_pressure: '本土低价竞品',
+      competitor_coffee_snack_pressure: '咖啡小吃竞品',
+      consumer_trust_index: '消费者信任',
+      consumer_price_sensitivity: '价格敏感',
+      urban_efficiency_share: '都市效率客群',
+      small_town_explorer_share: '小镇探索客群',
+      delivery_control_index: '自营履约控制',
+      owned_delivery_mix: '自营外卖强度',
+      membership_penetration: '会员渗透',
+      price_war_city_share: '价格战城市占比'
+    };
+    const metricUnits = {
+      interaction_intensity: '',
+      total_store_count: 'stores',
+      revenue_cny_b: 'bn CNY proxy',
+      store_success_probability: '',
+      op_margin_pct: '%',
+      competition_pressure: '',
+      ai_capability: '',
+      market_share: '',
+      competitor_market_share: '',
+      competitor_price_index: '',
+      competitor_price_war_city_share: '',
+      competitor_local_value_pressure: '',
+      competitor_coffee_snack_pressure: '',
+      consumer_trust_index: '',
+      consumer_price_sensitivity: '',
+      urban_efficiency_share: '',
+      small_town_explorer_share: '',
+      delivery_control_index: '',
+      owned_delivery_mix: '',
+      membership_penetration: '',
+      price_war_city_share: ''
+    };
+    const scenarioLabels = DATA.scenarioLabels;
+    const scenarioShortNames = {
+      baseline_2026: 'Baseline',
+      ai_store_ops: 'AI ops',
+      membership_personalization: 'Membership',
+      lower_tier_franchise_expansion: 'Lower-tier',
+      pizza_hut_ownership_close: 'PH ownership',
+      price_war_stress: 'Price war',
+      delivery_cost_shock: 'Delivery shock',
+      combined_bi_strategy: 'Combined BI'
+    };
+    const scenarioPalette = {
+      baseline_2026: '#7a8794',
+      ai_store_ops: '#148277',
+      membership_personalization: '#b7791f',
+      lower_tier_franchise_expansion: '#4f8a3d',
+      pizza_hut_ownership_close: '#3b83b8',
+      price_war_stress: '#8f3d56',
+      delivery_cost_shock: '#7c4a9b',
+      combined_bi_strategy: '#d43a3f'
+    };
+    const chartRefs = {};
+    const years = (DATA.years && DATA.years.length ? DATA.years : [2026, 2027, 2028]).map(Number);
+    let playTimer = null;
+
+    function fmt(value, digits = 1, suffix = '') {
+      if (value === undefined || value === null || Number.isNaN(value)) return '--';
+      return `${Number(value).toFixed(digits)}${suffix}`;
+    }
+    const defaultYear = Math.max(...years);
+    const state = { scenario: 'combined_bi_strategy', brand: 'KFC', metric: 'interaction_intensity', year: defaultYear };
+    function pct(value, digits = 1) {
+      return fmt(Number(value || 0) * 100, digits, '%');
+    }
+    function filtered(rows) {
+      return rows.filter(d => d.scenario_id === state.scenario && d.brand === state.brand);
+    }
+    function filteredYear(rows) {
+      return rows.filter(d => d.scenario_id === state.scenario && d.brand === state.brand && Number(d.year) === Number(state.year));
+    }
+    function currentYearTrend() {
+      return (DATA.trend || []).find(d => d.scenario_id === state.scenario && d.brand === state.brand && Number(d.year) === Number(state.year));
+    }
+    function baselineYearTrend() {
+      return (DATA.trend || []).find(d => d.scenario_id === 'baseline_2026' && d.brand === state.brand && Number(d.year) === Number(state.year));
+    }
+    function currentTimeSeriesRow() {
+      return (DATA.trueAbmTimeseries || []).find(d => d.scenario_id === state.scenario && d.brand === state.brand && Number(d.year) === Number(state.year)) || currentYearTrend() || {};
+    }
+    function currentComparison() {
+      return DATA.strategyComparison.find(d => d.scenario_id === state.scenario && d.brand === state.brand);
+    }
+    function baselineComparison() {
+      return DATA.strategyComparison.find(d => d.scenario_id === 'baseline_2026' && d.brand === state.brand);
+    }
+    function scenarioShort(id) {
+      return scenarioShortNames[id] || (scenarioLabels[id] || id);
+    }
+    function scenarioColor(id) {
+      return scenarioPalette[id] || '#64748b';
+    }
+    function currentRole() {
+      return DATA.strategyRoles.find(d => d.scenario_id === state.scenario) || {
+        role: '基准情景',
+        headline: scenarioLabels[state.scenario] || state.scenario,
+        logic: '用于形成对比基准。'
+      };
+    }
+    function updateControls() {
+      document.querySelectorAll('#scenarioButtons button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.scenario === state.scenario);
+      });
+      document.getElementById('brandKFC').classList.toggle('active', state.brand === 'KFC');
+      document.getElementById('brandPH').classList.toggle('active', state.brand === 'Pizza Hut');
+      document.getElementById('metricSelect').value = state.metric;
+      const slider = document.getElementById('yearSlider');
+      slider.min = Math.min(...years);
+      slider.max = Math.max(...years);
+      slider.value = state.year;
+      document.getElementById('playButton').classList.toggle('active', Boolean(playTimer));
+      document.getElementById('playButton').textContent = playTimer ? 'Pause' : 'Play';
+      document.getElementById('yearStatus').textContent = `${state.year} ABM step · ${scenarioLabels[state.scenario] || state.scenario}`;
+      document.querySelectorAll('.year-tick').forEach(tick => {
+        tick.classList.toggle('active', Number(tick.dataset.year) === Number(state.year));
+      });
+    }
+
+    function buildScenarioButtons() {
+      const wrap = document.getElementById('scenarioButtons');
+      wrap.innerHTML = DATA.scenarioOrder.map(id =>
+        `<button data-scenario="${id}" style="--scenario-color:${scenarioColor(id)}">${scenarioLabels[id] || id}</button>`
+      ).join('');
+      wrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => { state.scenario = btn.dataset.scenario; renderAll(); });
+      });
+      document.getElementById('brandKFC').addEventListener('click', () => { state.brand = 'KFC'; renderAll(); });
+      document.getElementById('brandPH').addEventListener('click', () => { state.brand = 'Pizza Hut'; renderAll(); });
+      document.getElementById('metricSelect').addEventListener('change', e => { state.metric = e.target.value; renderMetric(); });
+      document.getElementById('yearTicks').innerHTML = years.map(y => `<div class="year-tick" data-year="${y}">${y}</div>`).join('');
+      document.querySelectorAll('.year-tick').forEach(tick => {
+        tick.addEventListener('click', () => {
+          state.year = Number(tick.dataset.year);
+          stopPlayback();
+          renderYear();
+        });
+      });
+      document.getElementById('yearSlider').addEventListener('input', e => {
+        state.year = Number(e.target.value);
+        stopPlayback();
+        renderYear();
+      });
+      document.getElementById('playButton').addEventListener('click', () => {
+        if (playTimer) {
+          stopPlayback();
+          renderAll();
+        } else {
+          startPlayback();
+        }
+      });
+    }
+
+    function startPlayback() {
+      stopPlayback(false);
+      playTimer = window.setInterval(() => {
+        const idx = years.indexOf(Number(state.year));
+        state.year = years[(idx + 1) % years.length];
+        renderYear();
+      }, 1100);
+      updateControls();
+    }
+
+    function stopPlayback(update = true) {
+      if (playTimer) {
+        window.clearInterval(playTimer);
+        playTimer = null;
+      }
+      if (update) updateControls();
+    }
+
+    function animatePop(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('num-pop');
+      void el.offsetWidth;
+      el.classList.add('num-pop');
+    }
+    function compactText(text, max = 78) {
+      const s = String(text || '').replace(/\s+/g, ' ').trim();
+      return s.length > max ? `${s.slice(0, max - 1)}…` : s;
+    }
+    function heroEvidenceText(d) {
+      if (d.model.includes('ABM')) return '按压力环境比较策略组合，解释收入、利润率、成功率的因果链。';
+      if (d.model.includes('ML')) return '用历史官方指标做方向性护栏，避免仿真只服务叙事。';
+      return '9,600 情景压力测试，给出 upside/downside 与风险边界。';
+    }
+    function renderCommand() {
+      const row = currentComparison();
+      const role = currentRole();
+      document.getElementById('heroTitle').textContent = `${role.headline}：${role.role}`;
+      document.getElementById('heroSubtitle').textContent = compactText(role.logic, 96);
+      const vals = ['heroRevenue','heroMargin','heroSuccess','heroScore'];
+      document.getElementById('heroRevenue').textContent = fmt(row?.revenue_lift_vs_baseline_pct || 0, 1, '%');
+      document.getElementById('heroMargin').textContent = fmt(row?.op_margin_lift_vs_baseline_pp || 0, 2, 'pp');
+      document.getElementById('heroSuccess').textContent = fmt(row?.store_success_rate || 0, 3);
+      document.getElementById('heroScore').textContent = fmt(row?.strategy_score || 0, 3);
+      vals.forEach(animatePop);
+      const evClass = m => m.includes('ABM') ? 'ev-abm' : m.includes('ML') ? 'ev-ml' : 'ev-mc';
+      document.getElementById('heroEvidence').innerHTML = DATA.modelLanes.map(d => `
+        <div class="evidence-card ${evClass(d.model)}">
+          <b>${d.model} · ${d.role}</b>
+          <span>${heroEvidenceText(d)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderModelLanes() {
+      const laneType = m => m.includes('ABM') ? 'abm' : m.includes('ML') ? 'ml' : 'mc';
+      document.getElementById('modelLanes').innerHTML = DATA.modelLanes.map(d => {
+        const t = laneType(d.model);
+        return `
+          <article class="model-lane lane-${t}">
+            <div class="lane-top"><b>${d.model}</b><span class="lane-badge badge-${t}">${d.role}</span></div>
+            <strong>${d.question}</strong>
+            <p>${d.evidence}</p>
+            <p>${d.boundary}</p>
+          </article>`;
+      }).join('');
+    }
+
+    function setKpi(id, value, text, isPositiveGood = true) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove('val-pos', 'val-neg', 'val-neutral', 'num-pop');
+      void el.offsetWidth;
+      el.classList.add('num-pop');
+      if (value > 0.001) el.classList.add(isPositiveGood ? 'val-pos' : 'val-neg');
+      else if (value < -0.001) el.classList.add(isPositiveGood ? 'val-neg' : 'val-pos');
+      else el.classList.add('val-neutral');
+    }
+    function renderKpis() {
+      const row = currentComparison();
+      const yearRow = currentYearTrend() || {};
+      const baseYear = baselineYearTrend() || {};
+      const revenueLift = baseYear.revenue_cny_b ? (Number(yearRow.revenue_cny_b || 0) / Number(baseYear.revenue_cny_b) - 1.0) * 100.0 : row?.revenue_lift_vs_baseline_pct || 0;
+      const marginLift = Number(yearRow.op_margin_pct || 0) - Number(baseYear.op_margin_pct || 0);
+      setKpi('kpiRevenueLift', revenueLift, fmt(revenueLift, 1, '%'), true);
+      setKpi('kpiMarginLift', marginLift, fmt(marginLift, 2, 'pp'), true);
+      setKpi('kpiSuccess', Number(yearRow.store_success_probability || 0) - 0.5, fmt(yearRow.store_success_probability || 0, 3), true);
+      setKpi('kpiStores', Number(yearRow.consumer_trust_index || 0) - 0.5, fmt(yearRow.consumer_trust_index || 0, 3), true);
+      setKpi('kpiScore', row?.strategy_score || 0, fmt(row?.strategy_score || 0, 3), true);
+      document.getElementById('kpiRevenueSpan').textContent = `${state.year} vs baseline revenue`;
+      document.getElementById('kpiMarginSpan').textContent = `${state.year} vs baseline margin`;
+      const arch = DATA.agentArchitecture || {};
+      document.getElementById('architectureNote').textContent =
+        `Mesa ABM-PLPS：${arch.yumCityBrandAgents || 400} 个 Yum 城市品牌 agent、${arch.competitorAgents || 200} 个竞争者 agent、${arch.consumerPoolAgents || 200} 个消费者池 agent、${arch.governmentAgents || 1} 个监管 agent。`;
+    }
+
+    function renderMap() {
+      const chart = chartRefs.map || echarts.init(document.getElementById('chinaMap'));
+      chartRefs.map = chart;
+      document.getElementById('mapSubtitle').textContent = `${state.year} · ${state.brand} · ${scenarioLabels[state.scenario]} · ${metricLabels[state.metric]}`;
+      const provinceSource = DATA.provinceYear && DATA.provinceYear.length ? DATA.provinceYear : DATA.province;
+      const citySource = DATA.cityYearPoints && DATA.cityYearPoints.length ? DATA.cityYearPoints : DATA.cityPoints;
+      const provinceRows = filteredYear(provinceSource);
+      const cityRows = filteredYear(citySource).sort((a, b) => Number(b[state.metric] || b.interaction_intensity || b.stores || 0) - Number(a[state.metric] || a.interaction_intensity || a.stores || 0));
+      const topRows = cityRows.slice().sort((a, b) => Number(b.interaction_intensity || 0) - Number(a.interaction_intensity || 0)).slice(0, 18);
+      const values = provinceRows.map(d => Number(d[state.metric] || 0));
+      const maxValue = Math.max(...values, 1);
+      const hub = state.brand === 'KFC' ? [116.4074, 39.9042] : [121.4737, 31.2304];
+      const pointMetric = d => Number(d[state.metric] ?? d.interaction_intensity ?? d.stores ?? 0);
+      const pointSize = d => state.metric === 'interaction_intensity'
+        ? Math.max(4, Math.min(15, pointMetric(d) * 0.38))
+        : Math.max(3, Math.min(12, Math.sqrt(Number(d.stores || 0)) * 0.68));
+      chart.setOption({
+        backgroundColor: 'transparent',
+        tooltip: {
+          trigger: 'item',
+          formatter: params => {
+            const d = params.data || {};
+            if (params.seriesType === 'scatter' || params.seriesType === 'effectScatter') {
+              return `<b>${d.city}</b> · ${d.province}<br/>门店：${fmt(d.stores, 0)} &nbsp;|&nbsp; OP：${fmt(d.op_margin_pct, 1, '%')}<br/>${metricLabels[state.metric]}：${fmt(pointMetric(d), 2)}<br/>成功率：${fmt(d.store_success_probability, 3)} &nbsp;|&nbsp; 信任：${fmt(d.consumer_trust_index, 3)}`;
+            }
+            if (params.seriesType === 'lines') {
+              return `<b>${d.city}</b><br/>年度涌现强度：${fmt(d.interaction_intensity || 0, 2)}<br/>门店：${fmt(d.stores, 0)}`;
+            }
+            return `<b>${params.name}</b><br/>${metricLabels[state.metric]}：${fmt(params.value, state.metric.includes('pct') ? 1 : 2, ' ' + (metricUnits[state.metric] || ''))}`;
+          }
+        },
+        visualMap: {
+          seriesIndex: 0,
+          min: 0,
+          max: maxValue,
+          left: 8,
+          bottom: 14,
+          text: ['High', 'Low'],
+          calculable: true,
+          inRange: { color: ['#25313c', '#84622d', '#d64045'] },
+          textStyle: { color: 'rgba(255,255,255,0.75)' }
+        },
+        geo: {
+          map: 'china',
+          roam: true,
+          zoom: 1.12,
+          label: { show: false },
+          itemStyle: { areaColor: '#1f2b35', borderColor: 'rgba(255,255,255,0.42)', borderWidth: 0.8 },
+          emphasis: { itemStyle: { areaColor: '#e0b247' }, label: { color: '#ffffff' } }
+        },
+        series: [
+          {
+            name: metricLabels[state.metric],
+            type: 'map',
+            map: 'china',
+            geoIndex: 0,
+            data: provinceRows.map(d => ({ name: d.province, value: Number(d[state.metric] || 0), ...d }))
+          },
+          {
+            name: 'strategic network',
+            type: 'lines',
+            coordinateSystem: 'geo',
+            zlevel: 2,
+            effect: { show: true, period: 5, trailLength: 0.18, symbolSize: 3 },
+            lineStyle: { color: 'rgba(255,255,255,0.38)', width: 1, curveness: 0.16 },
+            data: topRows.map(d => ({
+              coords: [hub, d.coord],
+              city: d.city,
+              stores: d.stores,
+              interaction_intensity: d.interaction_intensity,
+              lineStyle: {
+                width: Math.max(1.0, Math.min(4.2, Number(d.interaction_intensity || 0) / 9.0)),
+                opacity: Math.max(0.28, Math.min(0.78, Number(d.interaction_intensity || 0) / 45.0))
+              }
+            }))
+          },
+          {
+            name: `${state.brand} city agents`,
+            type: 'scatter',
+            coordinateSystem: 'geo',
+            zlevel: 3,
+            data: cityRows.map(d => ({
+              name: d.city,
+              value: [d.coord[0], d.coord[1], pointMetric(d)],
+              ...d
+            })),
+            symbolSize: (val, params) => pointSize(params.data || {}),
+            itemStyle: { color: brandColors[state.brand], opacity: 0.80, borderColor: '#ffffff', borderWidth: 0.7 },
+            emphasis: { scale: 1.25 }
+          },
+          {
+            name: 'priority city',
+            type: 'effectScatter',
+            coordinateSystem: 'geo',
+            zlevel: 4,
+            rippleEffect: { brushType: 'stroke', scale: 3.2 },
+            data: topRows.map(d => ({
+              name: d.city,
+              value: [d.coord[0], d.coord[1], pointMetric(d)],
+              ...d
+            })),
+            symbolSize: (val, params) => Math.max(6, Math.min(20, pointSize(params.data || {}) * 1.1)),
+            itemStyle: { color: state.brand === 'KFC' ? '#ff555b' : '#6fc2ff', shadowBlur: 10, shadowColor: brandColors[state.brand] }
+          }
+        ]
+      }, true);
+    }
+
+    function renderTrend() {
+      const chart = chartRefs.trend || echarts.init(document.getElementById('trendChart'));
+      chartRefs.trend = chart;
+      const rows = filtered(DATA.trend).sort((a, b) => a.year - b.year);
+      chart.setOption({
+        tooltip: { trigger: 'axis' },
+        legend: { top: 0 },
+        grid: { left: 48, right: 24, top: 42, bottom: 32 },
+        xAxis: { type: 'category', data: rows.map(d => d.year) },
+        yAxis: [
+          { type: 'value', name: 'Revenue bn proxy' },
+          { type: 'value', name: 'Rate %' }
+        ],
+        series: [
+          {
+            name: 'Revenue',
+            type: 'line',
+            smooth: true,
+            data: rows.map(d => d.revenue_cny_b),
+            lineStyle: { color: brandColors[state.brand], width: 3 },
+            itemStyle: { color: brandColors[state.brand] },
+            markLine: { silent: true, symbol: 'none', lineStyle: { color: '#8b97a6', type: 'dashed' }, data: [{ xAxis: state.year }] }
+          },
+          { name: 'OP margin', type: 'line', smooth: true, yAxisIndex: 1, data: rows.map(d => d.op_margin_pct), lineStyle: { color: '#148277', width: 3 }, itemStyle: { color: '#148277' } },
+          { name: 'Consumer trust', type: 'line', smooth: true, yAxisIndex: 1, data: rows.map(d => Number(d.consumer_trust_index || 0) * 100), lineStyle: { color: '#4f8a3d', width: 2.5 }, itemStyle: { color: '#4f8a3d' } },
+          { name: 'Delivery control', type: 'line', smooth: true, yAxisIndex: 1, data: rows.map(d => Number(d.delivery_control_index || 0) * 100), lineStyle: { color: '#b7791f', width: 2.5 }, itemStyle: { color: '#b7791f' } }
+        ]
+      }, true);
+    }
+
+    function renderEmergenceChain() {
+      const row = currentTimeSeriesRow();
+      const metrics = (DATA.trueAbmEmergence || []).find(d => d.scenario_id === state.scenario && d.brand === state.brand) || {};
+      const chart = chartRefs.flow || echarts.init(document.getElementById('flowChart'));
+      chartRefs.flow = chart;
+      const competitorCuts = Number(row.pct_competitors_in_price_war || 0) * 100;
+      const competitorShare = Number(row.avg_competitor_share || row.competitor_market_share || 0) * 100;
+      const priceSensitivity = Number(row.avg_consumer_price_sensitivity || row.consumer_price_sensitivity || 0);
+      const trustDelta = Number(row.avg_consumer_trust_delta_pp || row.consumer_trust_delta_pp || 0);
+      const yumDelta = Number(row.avg_consumer_yum_share_delta_pp || row.yum_share_delta_pp || 0);
+      const yumPriceWar = Number(row.pct_cities_in_price_war || row.price_war_city_share || 0) * 100;
+      const deliveryControl = Number(row.avg_delivery_control_index || row.delivery_control_index || 0);
+      const ownedDelivery = Number(row.avg_owned_delivery_mix || row.owned_delivery_mix || 0);
+      const localValue = Number(row.avg_competitor_local_value_pressure || row.competitor_local_value_pressure || 0);
+      const coffeeSnack = Number(row.avg_competitor_coffee_snack_pressure || row.competitor_coffee_snack_pressure || 0);
+      const urbanShare = Number(row.avg_urban_efficiency_share || row.urban_efficiency_share || 0);
+      const smallTownShare = Number(row.avg_small_town_explorer_share || row.small_town_explorer_share || 0);
+      const marketShare = Number(row.avg_market_share || row.market_share || 0) * 100;
+      const margin = Number(row.op_margin_pct || 0);
+      const success = Number(row.store_success_rate || row.store_success_probability || 0) * 100;
+      document.getElementById('timeSubtitle').textContent =
+        `${state.year} · ${state.brand} · ${scenarioLabels[state.scenario] || state.scenario}`;
+      document.getElementById('timeMechanism').textContent = metrics.dominant_emergence_mechanism || 'agent interaction';
+      const cards = [
+        { label: 'Rival move', value: fmt(competitorCuts, 1, '%'), text: `本土低价 ${fmt(localValue, 3)}，咖啡小吃 ${fmt(coffeeSnack, 3)}。`, cls: competitorCuts > 20 ? 'hot' : '' },
+        { label: 'Consumer persona', value: fmt(Math.max(urbanShare, smallTownShare), 3), text: `都市效率与小镇探索客群改变场景权重。`, cls: smallTownShare > urbanShare ? 'cool' : '' },
+        { label: 'Consumer sensitivity', value: fmt(priceSensitivity, 3), text: `价格敏感度随竞品折价、工资和信任更新。`, cls: priceSensitivity > 1.35 ? 'hot' : '' },
+        { label: 'Trust feedback', value: fmt(trustDelta, 2, 'pp'), text: `PLPS、会员、AI 与履约体验共同改变信任。`, cls: trustDelta >= 0 ? 'cool' : 'hot' },
+        { label: 'Utility migration', value: fmt(yumDelta, 2, 'pp'), text: `消费者效用池重新分配到 Yum 的当年份额。`, cls: yumDelta >= 0.7 ? 'cool' : '' },
+        { label: 'Yum response', value: fmt(yumPriceWar, 1, '%'), text: `城市品牌 agent 是否进入价格战或扩张响应。`, cls: yumPriceWar > 20 ? 'hot' : '' },
+        { label: 'Owned delivery', value: fmt(deliveryControl, 3), text: `自营履约控制 owned mix ${fmt(ownedDelivery, 3)}，缓冲成本与体验波动。`, cls: deliveryControl > 0.6 ? 'cool' : '' },
+        { label: 'Macro outcome', value: fmt(margin, 2, '%'), text: `份额 ${fmt(marketShare, 1, '%')}，开店成功率 ${fmt(success, 1, '%')}。`, cls: margin > 10 ? 'cool' : 'hot' },
+      ];
+      document.getElementById('emergenceChain').innerHTML = cards.map(card => `
+        <div class="chain-card ${card.cls}">
+          <label>${card.label}</label>
+          <b>${card.value}</b>
+          <span>${card.text}</span>
+        </div>
+      `).join('');
+      chart.setOption({
+        tooltip: {
+          trigger: 'item',
+          formatter: p => p.dataType === 'edge'
+            ? `${p.data.source} → ${p.data.target}<br/>${p.data.label?.formatter || ''}`
+            : `<b>${p.data.name}</b><br/>${p.data.detail || ''}`
+        },
+        series: [{
+          type: 'graph',
+          layout: 'none',
+          roam: false,
+          symbol: 'roundRect',
+          edgeSymbol: ['none', 'arrow'],
+          edgeSymbolSize: [0, 10],
+          label: { show: true, color: '#14202b', fontWeight: 700, fontSize: 11 },
+          lineStyle: { color: '#8b97a6', width: 2.2, curveness: 0.12 },
+          emphasis: { focus: 'adjacency' },
+          data: [
+            { name: '竞争者降价', x: 60, y: 120, symbolSize: [96, 42], itemStyle: { color: competitorCuts > 20 ? '#e06469' : '#c8d4de' }, detail: `price-war ${fmt(competitorCuts, 1, '%')}` },
+            { name: '价格敏感', x: 220, y: 76, symbolSize: [92, 42], itemStyle: { color: '#f1b553' }, detail: fmt(priceSensitivity, 3) },
+            { name: '信任反馈', x: 220, y: 164, symbolSize: [92, 42], itemStyle: { color: trustDelta >= 0 ? '#72b77a' : '#e06469' }, detail: fmt(trustDelta, 2, 'pp') },
+            { name: '效用迁移', x: 390, y: 120, symbolSize: [96, 42], itemStyle: { color: '#6aa3cf' }, detail: `Yum delta ${fmt(yumDelta, 2, 'pp')}` },
+            { name: 'Yum响应', x: 540, y: 82, symbolSize: [92, 42], itemStyle: { color: yumPriceWar > 20 ? '#e06469' : brandColors[state.brand] }, detail: `price-war ${fmt(yumPriceWar, 1, '%')}` },
+            { name: '自营履约', x: 540, y: 164, symbolSize: [92, 42], itemStyle: { color: '#b7791f' }, detail: `control ${fmt(deliveryControl, 3)}` },
+            { name: '绩效涌现', x: 730, y: 120, symbolSize: [100, 42], itemStyle: { color: '#0d7a6e' }, detail: `margin ${fmt(margin, 2, '%')}` },
+          ],
+          links: [
+            { source: '竞争者降价', target: '价格敏感', label: { formatter: 'discount shock' } },
+            { source: '竞争者降价', target: '信任反馈', label: { formatter: 'price-war pressure' } },
+            { source: '价格敏感', target: '效用迁移', label: { formatter: 'utility logit' } },
+            { source: '信任反馈', target: '效用迁移', label: { formatter: 'trust utility' } },
+            { source: '效用迁移', target: 'Yum响应', label: { formatter: 'share signal' } },
+            { source: 'Yum响应', target: '自营履约', label: { formatter: 'AI + Line' } },
+            { source: '自营履约', target: '信任反馈', label: { formatter: 'experience loop' } },
+            { source: '自营履约', target: '绩效涌现', label: { formatter: 'cost buffer' } },
+            { source: 'Yum响应', target: '绩效涌现', label: { formatter: 'stores + margin' } },
+          ]
+        }]
+      }, true);
+    }
+
+    function renderEmergence() {
+      const chart = chartRefs.emergence || echarts.init(document.getElementById('emergenceChart'));
+      chartRefs.emergence = chart;
+      const rows = (DATA.trueAbmTimeseries || [])
+        .filter(d => d.scenario_id === state.scenario && d.brand === state.brand)
+        .sort((a, b) => a.year - b.year);
+      const metrics = DATA.trueAbmEmergence || [];
+      const row = metrics.find(d => d.scenario_id === state.scenario && d.brand === state.brand) || {};
+      const now = currentTimeSeriesRow();
+      document.getElementById('emergenceSubtitle').textContent =
+        `${state.year} selected · terminal mechanism: ${row.dominant_emergence_mechanism || 'agent interaction'}`;
+      document.getElementById('emergenceSummary').innerHTML = `
+        <div class="frontier-chip">
+          <label>Market-share shift</label>
+          <b>${fmt(row.market_share_shift_pp || 0, 2, 'pp')}</b>
+          <span>消费者效用池重新分配后的品牌份额变化。</span>
+        </div>
+        <div class="frontier-chip">
+          <label>Membership gain</label>
+          <b>${fmt(row.membership_gain_pp || 0, 2, 'pp')}</b>
+          <span>会员网络效应和 Plane 层个性化的累积增益。</span>
+        </div>
+        <div class="frontier-chip">
+          <label>Competitor price cuts</label>
+          <b>${fmt(row.competitor_price_cut_peak_pct || 0, 1, '%')}</b>
+          <span>显式竞争者 agent 内生降价/促销的最高覆盖率。</span>
+        </div>
+        <div class="frontier-chip">
+          <label>Competitor share shift</label>
+          <b>${fmt(row.competitor_share_shift_pp || 0, 2, 'pp')}</b>
+          <span>消费者效用迁移后，竞争者份额的终端变化。</span>
+        </div>
+        <div class="frontier-chip">
+          <label>Consumer trust shift</label>
+          <b>${fmt(row.consumer_trust_shift_pp || 0, 2, 'pp')}</b>
+          <span>食品安全、价格战与 PLPS 服务质量共同作用后的信任变化。</span>
+        </div>
+        <div class="frontier-chip">
+          <label>Delivery control gain</label>
+          <b>${fmt(row.delivery_control_gain_pp || 0, 2, 'pp')}</b>
+          <span>自营履约控制在 2026-2028 的变化，体现 Line 层效率沉淀。</span>
+        </div>
+        <div class="frontier-chip">
+          <label>Selected-year response</label>
+          <b>${fmt(now.avg_consumer_yum_share_delta_pp || 0, 2, 'pp')}</b>
+          <span>当前年份消费者效用池向 Yum 迁移的反馈强度。</span>
+        </div>
+        <div class="frontier-chip">
+          <label>Selected-year sensitivity</label>
+          <b>${fmt(now.avg_consumer_price_sensitivity || 0, 3)}</b>
+          <span>当前年份消费者价格敏感度，受竞品折价和信任反馈共同驱动。</span>
+        </div>
+        <div class="frontier-chip">
+          <label>Competitor structure</label>
+          <b>${fmt(now.avg_competitor_local_value_pressure || 0, 3)} / ${fmt(now.avg_competitor_coffee_snack_pressure || 0, 3)}</b>
+          <span>本土低价与咖啡小吃竞品压力，解释不同城市的场景竞争。</span>
+        </div>
+        <div class="frontier-chip">
+          <label>Emergence score</label>
+          <b>${fmt(row.emergence_strength_score || 0, 3)}</b>
+          <span>份额迁移、会员、成功率、AI 与价格战的综合强度。</span>
+        </div>
+      `;
+      chart.setOption({
+        tooltip: { trigger: 'axis', valueFormatter: v => `${Number(v).toFixed(1)}%` },
+        legend: { top: 0, right: 4 },
+        grid: { left: 52, right: 28, top: 42, bottom: 32 },
+        xAxis: { type: 'category', data: rows.map(d => d.year) },
+        yAxis: { type: 'value', name: '%', splitLine: { lineStyle: { color: '#eef1f4' } } },
+        series: [
+          {
+            name: 'Market share',
+            type: 'line',
+            smooth: true,
+            data: rows.map(d => Number(d.avg_market_share || 0) * 100),
+            lineStyle: { color: brandColors[state.brand], width: 3 },
+            itemStyle: { color: brandColors[state.brand] },
+            markLine: { silent: true, symbol: 'none', lineStyle: { color: '#8b97a6', type: 'dashed' }, data: [{ xAxis: state.year }] }
+          },
+          {
+            name: 'Membership',
+            type: 'line',
+            smooth: true,
+            data: rows.map(d => Number(d.avg_membership_pen || 0) * 100),
+            lineStyle: { color: '#b7791f', width: 3 },
+            itemStyle: { color: '#b7791f' }
+          },
+          {
+            name: 'Price-war cities',
+            type: 'line',
+            smooth: true,
+            data: rows.map(d => Number(d.pct_cities_in_price_war || 0) * 100),
+            lineStyle: { color: '#8f3d56', width: 3 },
+            itemStyle: { color: '#8f3d56' }
+          },
+          {
+            name: 'Competitor price cuts',
+            type: 'line',
+            smooth: true,
+            data: rows.map(d => Number(d.pct_competitors_in_price_war || 0) * 100),
+            lineStyle: { color: '#7c4a9b', width: 3 },
+            itemStyle: { color: '#7c4a9b' }
+          },
+          {
+            name: 'Consumer trust',
+            type: 'line',
+            smooth: true,
+            data: rows.map(d => Number(d.avg_consumer_trust_index || 0) * 100),
+            lineStyle: { color: '#4f8a3d', width: 3 },
+            itemStyle: { color: '#4f8a3d' }
+          },
+          {
+            name: 'Delivery control',
+            type: 'line',
+            smooth: true,
+            data: rows.map(d => Number(d.avg_delivery_control_index || 0) * 100),
+            lineStyle: { color: '#b7791f', width: 3 },
+            itemStyle: { color: '#b7791f' }
+          },
+          {
+            name: 'Store success',
+            type: 'line',
+            smooth: true,
+            data: rows.map(d => Number(d.store_success_rate || 0) * 100),
+            lineStyle: { color: '#148277', width: 3 },
+            itemStyle: { color: '#148277' }
+          }
+        ]
+      }, true);
+    }
+
+    function renderStrategyRoles() {
+      const role = currentRole();
+      document.getElementById('decisionRole').textContent = role.role;
+      document.getElementById('decisionHeadline').textContent = role.headline;
+      document.getElementById('decisionLogic').textContent = compactText(role.logic, 84);
+      document.querySelector('.decision-panel').classList.toggle('ph-mode', state.brand === 'Pizza Hut');
+      document.getElementById('roleList').innerHTML = DATA.strategyRoles.map(d => `
+        <div class="role-row ${d.scenario_id === state.scenario ? 'active' : ''}" data-scenario="${d.scenario_id}">
+          <b>${d.role} · ${d.headline}</b>
+          <span>${compactText(d.logic, 56)}</span>
+        </div>
+      `).join('');
+      document.querySelectorAll('.role-row').forEach(row => {
+        row.addEventListener('click', () => { state.scenario = row.dataset.scenario; renderAll(); });
+      });
+    }
+
+    function renderRanking() {
+      const rows = DATA.strategyComparison
+        .filter(d => d.brand === state.brand)
+        .sort((a, b) => b.strategy_score - a.strategy_score);
+      const maxScore = rows[0]?.strategy_score || 1;
+      document.getElementById('rankingList').innerHTML = rows.slice(0, 6).map((d, i) => {
+        const barPct = Math.round((d.strategy_score / maxScore) * 100);
+        const color = scenarioColor(d.scenario_id);
+        return `
+        <div class="rank-row ${d.scenario_id === state.scenario ? 'active' : ''}" data-scenario="${d.scenario_id}">
+          <div class="rank-num">${i + 1}</div>
+          <div style="min-width:0;flex:1">
+            <div style="font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${d.scenario_label}</div>
+            <small>Revenue lift ${fmt(d.revenue_lift_vs_baseline_pct, 1, '%')} · Margin ${fmt(d.op_margin_lift_vs_baseline_pp, 2, 'pp')}</small>
+            <div class="kpi-bar-wrap" style="margin-top:5px"><div class="kpi-bar" style="width:${barPct}%;background:${color}"></div></div>
+          </div>
+          <strong style="font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:${color}">${fmt(d.strategy_score, 3)}</strong>
+        </div>`;
+      }).join('');
+      document.querySelectorAll('.rank-row').forEach(row => {
+        row.addEventListener('click', () => { state.scenario = row.dataset.scenario; renderAll(); });
+      });
+    }
+
+    function renderAgreement() {
+      const el = document.getElementById('agreementList');
+      if (!el) return;
+      const statusOrder = { agreement: 0, divergence: 1, near: 2 };
+      const rows = (DATA.rankAlignment || [])
+        .filter(d => d.brand === state.brand)
+        .sort((a, b) => {
+          const sa = statusOrder[a.status] ?? 3;
+          const sb = statusOrder[b.status] ?? 3;
+          if (sa !== sb) return sa - sb;
+          if (Number(b.abs_rank_gap || 0) !== Number(a.abs_rank_gap || 0)) {
+            return Number(b.abs_rank_gap || 0) - Number(a.abs_rank_gap || 0);
+          }
+          return Number(a.abm_rank || 99) - Number(b.abm_rank || 99);
+        })
+        .slice(0, 5);
+      el.innerHTML = rows.map(d => `
+        <div class="agreement-row ${d.status || 'near'}">
+          <div class="agreement-top">
+            <b>${scenarioShort(d.scenario_id)}</b>
+            <div class="rank-pair">ABM #${fmt(d.abm_rank, 0)} · MC #${fmt(d.generation_rank, 0)}</div>
+          </div>
+          <span>${d.interpretation || ''}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderRadar() {
+      const chart = chartRefs.radar || echarts.init(document.getElementById('plpsRadar'));
+      chartRefs.radar = chart;
+      const citySource = DATA.cityYearPoints && DATA.cityYearPoints.length ? DATA.cityYearPoints : DATA.cityPoints;
+      const rows = filteredYear(citySource);
+      const avg = key => rows.reduce((s, d) => s + Number(d[key] || 0), 0) / Math.max(rows.length, 1);
+      chart.setOption({
+        tooltip: {},
+        radar: {
+          indicator: [
+            { name: 'PLPS', max: 1 },
+            { name: 'Success', max: 1 },
+            { name: 'AI', max: 1 },
+            { name: 'Low pressure', max: 1 },
+            { name: 'Margin', max: 18 }
+          ],
+          radius: '68%'
+        },
+        series: [{
+          type: 'radar',
+          areaStyle: { opacity: 0.20 },
+          lineStyle: { width: 3 },
+          itemStyle: { color: brandColors[state.brand] },
+          data: [{ value: [avg('plps_composite'), avg('store_success_probability'), avg('ai_capability'), 1 - avg('competition_pressure'), avg('op_margin_pct')], name: state.brand }]
+        }]
+      }, true);
+    }
+
+    function renderMl() {
+      const chart = chartRefs.ml || echarts.init(document.getElementById('mlChart'));
+      chartRefs.ml = chart;
+      const rows = DATA.mlBest;
+      const shortName = t => t.replace('_usd_m','').replace('_pct','%').replace('same_store_sales_growth%','SSSG%');
+      const yLabels = rows.map(d => shortName(d.target));
+      const bestDA = rows.map(d => +(Number(d.direction_accuracy || 0) * 100).toFixed(1));
+      const tierColor = tier => ({
+        strong_directional: '#0d7a6e',
+        usable_directional: '#b7791f',
+        error_better_but_direction_weak: '#7c4a9b',
+        baseline_only: '#9ca8b4',
+        weak_or_descriptive: '#c8d4de'
+      }[tier] || '#c8d4de');
+      chart.setOption({
+        tooltip: {
+          trigger: 'axis',
+          axisPointer: { type: 'shadow' },
+          formatter: params => {
+            const i = params[0].dataIndex;
+            const r = rows[i];
+            return `<b>${yLabels[i]}</b><br/>` +
+              `Best model: ${r.model}<br/>` +
+              `Tier: ${r.validity_tier || '--'}<br/>` +
+              `DA: ${bestDA[i]}%<br/>` +
+              `RMSE: ${Number(r.rmse || 0).toFixed(2)} vs naive ${Number(r.naive_rmse || 0).toFixed(2)}<br/>` +
+              `Beats naive RMSE: ${r.beats_naive_rmse ? 'yes' : 'no'}<br/>` +
+              `${r.sample_warning ? `Warning: ${r.sample_warning}` : 'Observed window acceptable'}`;
+          }
+        },
+        legend: { top: 2, right: 4, textStyle: { fontSize: 11 } },
+        grid: { left: 110, right: 44, top: 32, bottom: 16 },
+        xAxis: { type: 'value', max: 100, axisLabel: { formatter: '{value}%' }, splitLine: { lineStyle: { color: '#eef1f4' } } },
+        yAxis: { type: 'category', data: yLabels, axisLabel: { fontSize: 11 } },
+        series: [
+          {
+            name: 'DA with tier',
+            type: 'bar',
+            data: rows.map((d, i) => ({
+              value: bestDA[i],
+              itemStyle: { color: tierColor(d.validity_tier), borderRadius: [0, 3, 3, 0] }
+            })),
+            label: {
+              show: true,
+              position: 'right',
+              fontSize: 10,
+              formatter: p => {
+                const r = rows[p.dataIndex];
+                const tier = (r.validity_tier || '').replace('_directional', '').replace('weak_or_', 'weak/');
+                return `${p.value}% · ${tier}`;
+              }
+            },
+            markLine: {
+              silent: true,
+              symbol: 'none',
+              lineStyle: { color: '#9ca8b4', type: 'dashed', width: 1.2 },
+              label: { position: 'insideStartTop', color: '#7a8794', fontSize: 10, formatter: 'random 50%' },
+              data: [{ xAxis: 50 }]
+            }
+          }
+        ]
+      }, true);
+    }
+
+    function renderFrontier() {
+      const chart = chartRefs.frontier || echarts.init(document.getElementById('frontierChart'));
+      chartRefs.frontier = chart;
+      const rows = DATA.generation.filter(d => d.brand === state.brand);
+      const baseline = rows.find(d => d.scenario_id === 'baseline_2026') || rows[0];
+      const selected = rows.find(d => d.scenario_id === state.scenario) || baseline;
+      const best = rows
+        .filter(d => d.scenario_id !== 'baseline_2026')
+        .slice()
+        .sort((a, b) => b.scenario_recommendation_score - a.scenario_recommendation_score)[0] || selected;
+      const xVals = rows.flatMap(d => [
+        d.simulated_revenue_growth_pct_p10,
+        d.simulated_revenue_growth_pct_mean,
+        d.simulated_revenue_growth_pct_p90
+      ]);
+      const yVals = rows.flatMap(d => [
+        d.simulated_expected_op_margin_pct_p10,
+        d.simulated_expected_op_margin_pct_mean,
+        d.simulated_expected_op_margin_pct_p90
+      ]);
+      const xMin = Math.floor((Math.min(...xVals) - 0.35) * 10) / 10;
+      const xMax = Math.ceil((Math.max(...xVals) + 0.35) * 10) / 10;
+      const yMin = Math.floor((Math.min(...yVals) - 0.12) * 10) / 10;
+      const yMax = Math.ceil((Math.max(...yVals) + 0.12) * 10) / 10;
+      document.getElementById('frontierSubtitle').textContent = `${state.brand} · ${scenarioLabels[state.scenario]} · mean point with p10-p90 bands`;
+      document.getElementById('frontierSummary').innerHTML = `
+        <div class="frontier-chip">
+          <label>Best MC score</label>
+          <b>${scenarioShort(best.scenario_id)} · ${fmt(best.scenario_recommendation_score, 3)}</b>
+          <span>Monte Carlo 生成分布下的最高推荐分。</span>
+        </div>
+        <div class="frontier-chip">
+          <label>Selected scenario</label>
+          <b>${scenarioShort(selected.scenario_id)} · ${fmt(selected.scenario_recommendation_score, 3)}</b>
+          <span>均值增长 ${fmt(selected.simulated_revenue_growth_pct_mean, 2, '%')}，OP ${fmt(selected.simulated_expected_op_margin_pct_mean, 2, '%')}。</span>
+        </div>
+        <div class="frontier-chip">
+          <label>Downside p10</label>
+          <b>${fmt(selected.simulated_revenue_growth_pct_p10, 2, '%')} growth</b>
+          <span>同一情景下 10% 分位收入增长，用于答辩 downside。</span>
+        </div>
+        <div class="frontier-chip">
+          <label>Uncertainty band</label>
+          <b>${fmt(selected.simulated_revenue_growth_pct_p90 - selected.simulated_revenue_growth_pct_p10, 2, 'pp')}</b>
+          <span>收入增长 p10-p90 宽度；越窄越稳健。</span>
+        </div>
+      `;
+      const intervalData = rows.map(d => [
+        d.simulated_revenue_growth_pct_mean,
+        d.simulated_expected_op_margin_pct_mean,
+        d.simulated_revenue_growth_pct_p10,
+        d.simulated_revenue_growth_pct_p90,
+        d.simulated_expected_op_margin_pct_p10,
+        d.simulated_expected_op_margin_pct_p90,
+        d.scenario_recommendation_score,
+        d.simulated_store_success_probability_mean,
+        d.scenario_id
+      ]);
+      const pointData = rows.map(d => ({
+        value: [d.simulated_revenue_growth_pct_mean, d.simulated_expected_op_margin_pct_mean],
+        scenario_id: d.scenario_id,
+        score: d.scenario_recommendation_score,
+        success: d.simulated_store_success_probability_mean,
+        growthP10: d.simulated_revenue_growth_pct_p10,
+        growthP90: d.simulated_revenue_growth_pct_p90,
+        marginP10: d.simulated_expected_op_margin_pct_p10,
+        marginP90: d.simulated_expected_op_margin_pct_p90,
+        symbolSize: 10 + Number(d.scenario_recommendation_score || 0) * 18,
+        itemStyle: {
+          color: scenarioColor(d.scenario_id),
+          opacity: d.scenario_id === state.scenario ? 0.96 : 0.72,
+          borderColor: d.scenario_id === state.scenario ? '#17202a' : '#ffffff',
+          borderWidth: d.scenario_id === state.scenario ? 3 : 1.2
+        }
+      }));
+      chart.setOption({
+        animationDuration: 450,
+        tooltip: {
+          trigger: 'item',
+          formatter: p => {
+            if (!p.data || !p.data.scenario_id) return '';
+            const d = p.data;
+            return `<b>${scenarioShort(d.scenario_id)}</b><br/>Mean growth ${fmt(d.value[0], 2, '%')}<br/>Growth p10-p90 ${fmt(d.growthP10, 2, '%')} - ${fmt(d.growthP90, 2, '%')}<br/>Mean OP margin ${fmt(d.value[1], 2, '%')}<br/>Margin p10-p90 ${fmt(d.marginP10, 2, '%')} - ${fmt(d.marginP90, 2, '%')}<br/>Success ${fmt(d.success, 3)}<br/>Score ${fmt(d.score, 3)}`;
+          }
+        },
+        legend: { top: 0, right: 4 },
+        grid: { left: 56, right: 28, top: 54, bottom: 52 },
+        xAxis: {
+          name: 'Revenue growth %',
+          type: 'value',
+          min: xMin,
+          max: xMax,
+          axisLabel: { formatter: '{value}%' },
+          splitLine: { lineStyle: { color: '#e4e9ef' } }
+        },
+        yAxis: {
+          name: 'OP margin %',
+          type: 'value',
+          min: yMin,
+          max: yMax,
+          axisLabel: { formatter: '{value}%' },
+          splitLine: { lineStyle: { color: '#e4e9ef' } }
+        },
+        series: [
+          {
+            name: 'p10-p90 range',
+            type: 'custom',
+            dimensions: ['growthMean', 'marginMean', 'growthP10', 'growthP90', 'marginP10', 'marginP90', 'score', 'success', 'scenarioId'],
+            data: intervalData,
+            tooltip: { show: false },
+            renderItem: (params, api) => {
+              const scenarioId = api.value(8);
+              const color = scenarioColor(scenarioId);
+              const active = scenarioId === state.scenario;
+              const mean = api.coord([api.value(0), api.value(1)]);
+              const xLow = api.coord([api.value(2), api.value(1)]);
+              const xHigh = api.coord([api.value(3), api.value(1)]);
+              const yLow = api.coord([api.value(0), api.value(4)]);
+              const yHigh = api.coord([api.value(0), api.value(5)]);
+              const lineWidth = active ? 3 : 1.8;
+              return {
+                type: 'group',
+                children: [
+                  { type: 'line', shape: { x1: xLow[0], y1: mean[1], x2: xHigh[0], y2: mean[1] }, style: { stroke: color, lineWidth, opacity: 0.50 } },
+                  { type: 'line', shape: { x1: mean[0], y1: yLow[1], x2: mean[0], y2: yHigh[1] }, style: { stroke: color, lineWidth, opacity: 0.50 } },
+                  { type: 'circle', shape: { cx: mean[0], cy: mean[1], r: active ? 6 : 4 }, style: { fill: '#ffffff', stroke: color, lineWidth: active ? 3 : 2, opacity: 0.95 } }
+                ]
+              };
+            }
+          },
+          {
+            name: 'mean score',
+            type: 'scatter',
+            data: pointData,
+            symbolSize: (value, params) => params.data.symbolSize,
+            label: {
+              show: true,
+              formatter: p => {
+                const id = p.data.scenario_id;
+                return id === state.scenario || id === best.scenario_id || id === 'baseline_2026' ? scenarioShort(id) : '';
+              },
+              position: 'right',
+              color: '#17202a',
+              fontSize: 11,
+              fontWeight: 700
+            },
+            markLine: {
+              silent: true,
+              symbol: 'none',
+              lineStyle: { color: '#7a8794', type: 'dashed', width: 1.2 },
+              label: { color: '#657386', fontSize: 10 },
+              data: [
+                { xAxis: baseline.simulated_revenue_growth_pct_mean, name: 'baseline growth' },
+                { yAxis: baseline.simulated_expected_op_margin_pct_mean, name: 'baseline margin' }
+              ]
+            }
+          }
+        ]
+      }, true);
+    }
+
+    function renderCityTable() {
+      const citySource = DATA.cityYearPoints && DATA.cityYearPoints.length ? DATA.cityYearPoints : DATA.cityPoints;
+      const rows = filteredYear(citySource).sort((a, b) => b.stores - a.stores).slice(0, 9);
+      document.getElementById('cityTable').innerHTML = `
+        <thead><tr><th>城市</th><th>门店</th><th>互动</th><th>自营</th><th>主画像</th><th>成功</th></tr></thead>
+        <tbody>${rows.map(d => `<tr><td>${d.province}-${d.city}<br><span style="color:#7a8794;font-size:10.5px">${d.city_tier}</span></td><td>${fmt(d.stores, 0)}</td><td>${fmt(d.interaction_intensity || 0, 1)}</td><td>${fmt(d.delivery_control_index || 0, 3)}</td><td>${(d.dominant_consumer_persona || '--').replace('_', ' ')}</td><td>${fmt(d.store_success_probability, 3)}</td></tr>`).join('')}</tbody>
+      `;
+    }
+
+    const detailDrawer = document.querySelector('details.detail-drawer');
+    const sideMoreDrawer = document.querySelector('details.side-more');
+    const mainDrawerOpen = () => detailDrawer && detailDrawer.open;
+    const sideDrawerOpen = () => sideMoreDrawer && sideMoreDrawer.open;
+
+    // Charts that live inside the collapsed-by-default drawers are rendered
+    // only while their drawer is open (and re-rendered on open). This keeps the
+    // first paint — and every Play tick — from touching 6 hidden chart instances.
+    function renderMainDrawer() {
+      renderEmergenceChain();
+      renderTrend();
+      renderEmergence();
+      renderFrontier();
+      renderCityTable();
+    }
+    function renderSideDrawer() {
+      renderRadar();
+      renderMl();
+    }
+
+    // Full render — scenario / brand change (everything can move).
+    function renderAll() {
+      updateControls();
+      renderCommand();
+      renderModelLanes();
+      renderKpis();
+      renderMap();
+      renderStrategyRoles();
+      renderRanking();
+      renderAgreement();
+      if (mainDrawerOpen()) renderMainDrawer();
+      if (sideDrawerOpen()) renderSideDrawer();
+    }
+
+    // Year tick / Play — only year-dependent views update.
+    function renderYear() {
+      updateControls();
+      renderKpis();
+      renderMap();
+      if (mainDrawerOpen()) {
+        renderEmergenceChain();
+        renderTrend();
+        renderEmergence();
+        renderCityTable();
+      }
+      if (sideDrawerOpen()) renderRadar();
+    }
+
+    // Map metric — only the map depends on it.
+    function renderMetric() {
+      updateControls();
+      renderMap();
+    }
+
+    function resizeChartsSoon() {
+      window.setTimeout(() => Object.values(chartRefs).forEach(chart => chart && chart.resize()), 80);
+    }
+    window.addEventListener('resize', resizeChartsSoon);
+    detailDrawer && detailDrawer.addEventListener('toggle', () => {
+      if (detailDrawer.open) renderMainDrawer();
+      resizeChartsSoon();
+    });
+    sideMoreDrawer && sideMoreDrawer.addEventListener('toggle', () => {
+      if (sideMoreDrawer.open) renderSideDrawer();
+      resizeChartsSoon();
+    });
+    buildScenarioButtons();
+    renderAll();
+  </script>
+</body>
+</html>

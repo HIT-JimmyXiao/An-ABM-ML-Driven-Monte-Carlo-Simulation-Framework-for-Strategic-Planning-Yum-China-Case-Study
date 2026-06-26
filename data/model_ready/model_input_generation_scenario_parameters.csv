@@ -1,0 +1,9 @@
+﻿scenario_id,ai_investment_delta,membership_push,franchise_expansion_delta,price_competition_shock_pct,delivery_cost_shock_pct,pizza_hut_ownership_closes,source_ids,data_confidence
+baseline_2026,0.0,0.0,0.0,0.0,0.0,0,YUMC_QSMART_2025_06_20;YUMC_RGM30_2025_11_16;YUMC_PIZZA_HUT_OWNERSHIP_2026_06_16,scenario_parameter_assumption
+ai_store_ops,0.14,0.02,0.0,0.0,0.0,0,YUMC_QSMART_2025_06_20;YUMC_RGM30_2025_11_16;YUMC_PIZZA_HUT_OWNERSHIP_2026_06_16,scenario_parameter_assumption
+membership_personalization,0.06,0.3,0.0,0.0,0.0,0,YUMC_QSMART_2025_06_20;YUMC_RGM30_2025_11_16;YUMC_PIZZA_HUT_OWNERSHIP_2026_06_16,scenario_parameter_assumption
+lower_tier_franchise_expansion,0.05,0.04,0.22,0.01,0.0,0,YUMC_QSMART_2025_06_20;YUMC_RGM30_2025_11_16;YUMC_PIZZA_HUT_OWNERSHIP_2026_06_16,scenario_parameter_assumption
+pizza_hut_ownership_close,0.06,0.06,0.06,0.0,0.0,1,YUMC_QSMART_2025_06_20;YUMC_RGM30_2025_11_16;YUMC_PIZZA_HUT_OWNERSHIP_2026_06_16,scenario_parameter_assumption
+price_war_stress,0.04,0.02,0.0,0.09,0.01,0,YUMC_QSMART_2025_06_20;YUMC_RGM30_2025_11_16;YUMC_PIZZA_HUT_OWNERSHIP_2026_06_16,scenario_parameter_assumption
+delivery_cost_shock,0.05,0.03,0.02,0.02,0.08,0,YUMC_QSMART_2025_06_20;YUMC_RGM30_2025_11_16;YUMC_PIZZA_HUT_OWNERSHIP_2026_06_16,scenario_parameter_assumption
+combined_bi_strategy,0.18,0.32,0.2,0.0,0.0,1,YUMC_QSMART_2025_06_20;YUMC_RGM30_2025_11_16;YUMC_PIZZA_HUT_OWNERSHIP_2026_06_16,scenario_parameter_assumption

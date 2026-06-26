@@ -1,0 +1,42 @@
+script,status,returncode,started_at,elapsed_seconds,timeout_seconds,stdout_tail,stderr_tail
+ABM/run_abm_true.py,ok,0,2026-06-21T11:58:36,832.796,900,"Loaded 400 Yum city-brand agents (200 cities)
+Explicit market context agents: 200 competitors + 200 consumer pools + 1 government
+Calibrating baseline ��
+  revenue_growth_offset=-0.0102  margin_offset=0.181
+  scenario: baseline_2026
+  scenario: ai_store_ops
+  scenario: membership_personalization
+  scenario: lower_tier_franchise_expansion
+  scenario: pizza_hut_ownership_close
+  scenario: price_war_stress
+  scenario: delivery_cost_shock
+  scenario: combined_bi_strategy
+Running sensitivity (40 runs �� 4 scenarios) ��
+
+Top strategies by brand:
+         scenario_label  strategy_score  pct_cities_in_price_war
+5  Combined BI strategy        0.623696                    0.035
+4  Combined BI strategy        0.405841                    0.000
+
+ABM-True-Mesa complete �� 9600 agent-year rows
+",
+ABM/validate_abm_parameter_system.py,ok,0,2026-06-21T12:12:29,3.001,120,"ABM parameter historical validation complete
+                 target                                rule_variant  rows  rmse_improvement_pct  brier_improvement_pct  spearman_rank_corr  auc_rank
+next_revenue_growth_pct            fixed_abm_rule_affine_unit_scale  1176                 9.381                    NaN               0.219       NaN
+  next_store_growth_pct            fixed_abm_rule_affine_unit_scale  1176                 8.716                    NaN               0.212       NaN
+next_store_success_flag      fixed_abm_success_rule_raw_probability  1176                   NaN                  3.937                 NaN     0.519
+next_store_success_flag fixed_abm_success_rule_intercept_calibrated  1176                   NaN                  9.352                 NaN     0.519
+[local_path_redacted]
+",
+ML/run_ml_baseline.py,ok,0,2026-06-21T12:12:32,44.743,240,"ML baseline experiment complete
+prediction rows=188 metric rows=20
+[local_path_redacted]
+",
+generation/run_generation_monte_carlo.py,ok,0,2026-06-21T12:13:16,3.14,180,"Generation / Monte Carlo experiment complete
+scenario rows=3520 summary rows=16
+[local_path_redacted]
+",
+dashboard/build_sandbox_dashboard.py,ok,0,2026-06-21T12:13:20,1.282,120,"[local_path_redacted]
+province rows=496 city points=1440
+",
+

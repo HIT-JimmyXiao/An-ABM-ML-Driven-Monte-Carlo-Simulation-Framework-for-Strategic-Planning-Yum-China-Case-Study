@@ -1,0 +1,870 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="852.6528pt" height="464.654774pt" viewBox="0 0 852.6528 464.654774" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-06-24T18:17:08.558733</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 464.654774 
+L 852.6528 464.654774 
+L 852.6528 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 696.66768 50.476015 
+L 802.73232 50.476015 
+Q 839.56032 50.476015 839.56032 48.427739 
+L 839.56032 22.865256 
+Q 839.56032 20.816981 802.73232 20.816981 
+L 696.66768 20.816981 
+Q 659.83968 20.816981 659.83968 22.865256 
+L 659.83968 48.427739 
+Q 659.83968 50.476015 696.66768 50.476015 
+z
+" clip-path="url(#p18d7036757)" style="fill: #f4e9c8; stroke: #d4a94f; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 22px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="108.8928" y="22.947187" transform="rotate(-0 108.8928 22.947187)">Winning bundles by pressure regime</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #6c6963" transform="translate(108.8928 30.903098)">Hero message: the best bundle changes with pressure.</text>
+    <text style="font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #6c6963" transform="translate(108.8928 42.610636)">Each card is the winner among 31 bundles for that brand.</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #242424" transform="translate(709.412109 28.745084)">FULL loses</text>
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #242424" transform="translate(735.107812 44.589302)">8 / 8</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #8aa367" x="191.098157" y="69.661923" transform="rotate(-0 191.098157 69.661923)">Calm market</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="105.604586" y="79.508615" transform="rotate(-0 105.604586 79.508615)">b</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #c64a4a" x="381.814586" y="69.661923" transform="rotate(-0 381.814586 69.661923)">Price war</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #d58a2d" x="572.531014" y="69.517548" transform="rotate(-0 572.531014 69.517548)">Delivery cost</text>
+   </g>
+  </g>
+  <g id="axes_5">
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #556fb5" x="763.247443" y="69.661923" transform="rotate(-0 763.247443 69.661923)">Compound</text>
+   </g>
+  </g>
+  <g id="axes_6">
+   <g id="patch_3">
+    <path d="M 116.784514 253.105119 
+L 265.4118 253.105119 
+Q 271.988229 253.105119 271.988229 246.277532 
+L 271.988229 95.387877 
+Q 271.988229 88.560291 265.4118 88.560291 
+L 116.784514 88.560291 
+Q 110.208086 88.560291 110.208086 95.387877 
+L 110.208086 246.277532 
+Q 110.208086 253.105119 116.784514 253.105119 
+z
+" clip-path="url(#p83870443d7)" style="fill: #fdfcf9; stroke: #d7d1c7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 116.784514 114.846498 
+L 265.4118 114.846498 
+Q 270.344121 114.846498 270.344121 109.725808 
+L 270.344121 97.094774 
+Q 270.344121 91.974084 265.4118 91.974084 
+L 116.784514 91.974084 
+Q 111.852193 91.974084 111.852193 97.094774 
+L 111.852193 109.725808 
+Q 111.852193 114.846498 116.784514 114.846498 
+z
+" clip-path="url(#p83870443d7)" style="fill: #8aa367"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 121.716836 133.62236 
+L 150.3243 133.62236 
+Q 156.900729 133.62236 156.900729 126.794774 
+L 156.900729 120.991325 
+Q 156.900729 114.163739 150.3243 114.163739 
+L 121.716836 114.163739 
+Q 115.140407 114.163739 115.140407 120.991325 
+L 115.140407 126.794774 
+Q 115.140407 133.62236 121.716836 133.62236 
+z
+" clip-path="url(#p83870443d7)" style="fill: #e9eef8; stroke: #2e4d8b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 123.360943 244.570636 
+L 137.171443 244.570636 
+Q 142.103764 244.570636 142.103764 239.449946 
+L 142.103764 233.646498 
+Q 142.103764 228.525808 137.171443 228.525808 
+L 123.360943 228.525808 
+Q 118.428621 228.525808 118.428621 233.646498 
+L 118.428621 239.449946 
+Q 118.428621 244.570636 123.360943 244.570636 
+z
+" clip-path="url(#p83870443d7)" style="fill: #e9eef8; stroke: #2e4d8b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 146.378443 244.570636 
+L 160.188943 244.570636 
+Q 165.121264 244.570636 165.121264 239.449946 
+L 165.121264 233.646498 
+Q 165.121264 228.525808 160.188943 228.525808 
+L 146.378443 228.525808 
+Q 141.446121 228.525808 141.446121 233.646498 
+L 141.446121 239.449946 
+Q 141.446121 244.570636 146.378443 244.570636 
+z
+" clip-path="url(#p83870443d7)" style="fill: #e9eef8; stroke: #2e4d8b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #2e4d8b" x="136.020568" y="126.303784" transform="rotate(-0 136.020568 126.303784)">KFC</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="120.40155" y="154.367837" transform="rotate(-0 120.40155 154.367837)">LT+DLV</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="120.40155" y="167.859593" transform="rotate(-0 120.40155 167.859593)">Lower-tier + Delivery</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #2e4d8b" x="120.40155" y="179.744244" transform="rotate(-0 120.40155 179.744244)">Best among 31 bundles</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="120.40155" y="198.14305" transform="rotate(-0 120.40155 198.14305)">Revenue  +6.15%</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="120.40155" y="213.505119" transform="rotate(-0 120.40155 213.505119)">Margin   +0.52 pp</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="120.40155" y="228.867187" transform="rotate(-0 120.40155 228.867187)">Score     0.299</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #2e4d8b" x="130.266193" y="238.725659" transform="rotate(-0 130.266193 238.725659)">LT</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #2e4d8b" x="153.283693" y="238.725659" transform="rotate(-0 153.283693 238.725659)">DLV</text>
+   </g>
+  </g>
+  <g id="axes_7">
+   <g id="patch_8">
+    <path d="M 307.500943 253.105119 
+L 456.128229 253.105119 
+Q 462.704657 253.105119 462.704657 246.277532 
+L 462.704657 95.387877 
+Q 462.704657 88.560291 456.128229 88.560291 
+L 307.500943 88.560291 
+Q 300.924514 88.560291 300.924514 95.387877 
+L 300.924514 246.277532 
+Q 300.924514 253.105119 307.500943 253.105119 
+z
+" clip-path="url(#p24e135b4e3)" style="fill: #fdfcf9; stroke: #d7d1c7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 307.500943 114.846498 
+L 456.128229 114.846498 
+Q 461.06055 114.846498 461.06055 109.725808 
+L 461.06055 97.094774 
+Q 461.06055 91.974084 456.128229 91.974084 
+L 307.500943 91.974084 
+Q 302.568621 91.974084 302.568621 97.094774 
+L 302.568621 109.725808 
+Q 302.568621 114.846498 307.500943 114.846498 
+z
+" clip-path="url(#p24e135b4e3)" style="fill: #c64a4a"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 312.433264 133.62236 
+L 341.040729 133.62236 
+Q 347.617157 133.62236 347.617157 126.794774 
+L 347.617157 120.991325 
+Q 347.617157 114.163739 341.040729 114.163739 
+L 312.433264 114.163739 
+Q 305.856836 114.163739 305.856836 120.991325 
+L 305.856836 126.794774 
+Q 305.856836 133.62236 312.433264 133.62236 
+z
+" clip-path="url(#p24e135b4e3)" style="fill: #e9eef8; stroke: #2e4d8b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 314.077371 244.570636 
+L 327.887871 244.570636 
+Q 332.820193 244.570636 332.820193 239.449946 
+L 332.820193 233.646498 
+Q 332.820193 228.525808 327.887871 228.525808 
+L 314.077371 228.525808 
+Q 309.14505 228.525808 309.14505 233.646498 
+L 309.14505 239.449946 
+Q 309.14505 244.570636 314.077371 244.570636 
+z
+" clip-path="url(#p24e135b4e3)" style="fill: #e9eef8; stroke: #2e4d8b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 337.094871 244.570636 
+L 350.905371 244.570636 
+Q 355.837693 244.570636 355.837693 239.449946 
+L 355.837693 233.646498 
+Q 355.837693 228.525808 350.905371 228.525808 
+L 337.094871 228.525808 
+Q 332.16255 228.525808 332.16255 233.646498 
+L 332.16255 239.449946 
+Q 332.16255 244.570636 337.094871 244.570636 
+z
+" clip-path="url(#p24e135b4e3)" style="fill: #e9eef8; stroke: #2e4d8b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #2e4d8b" x="326.736996" y="126.303784" transform="rotate(-0 326.736996 126.303784)">KFC</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="311.117979" y="154.367837" transform="rotate(-0 311.117979 154.367837)">AI+MEM</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="311.117979" y="167.909398" transform="rotate(-0 311.117979 167.909398)">AI + Membership</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #2e4d8b" x="311.117979" y="179.744244" transform="rotate(-0 311.117979 179.744244)">Best among 31 bundles</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="311.117979" y="198.14305" transform="rotate(-0 311.117979 198.14305)">Revenue  +3.53%</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="311.117979" y="213.505119" transform="rotate(-0 311.117979 213.505119)">Margin   +1.26 pp</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 10.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="311.117979" y="228.867187" transform="rotate(-0 311.117979 228.867187)">Score     0.343</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #2e4d8b" x="320.982621" y="238.725659" transform="rotate(-0 320.982621 238.725659)">AI</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #2e4d8b" x="344.000121" y="238.725659" transform="rotate(-0 344.000121 238.725659)">MEM</text>
+   </g>
+  </g>
+  <g id="axes_8">
+   <g id="patch_13">
+    <path d="M 498.217371 253.105119 
+L 646.844657 253.105119 
+Q 653.421086 253.105119 653.421086 246.277532 
+L 653.421086 95.387877 
+Q 653.421086 88.560291 646.844657 88.560291 
+L 498.217371 88.560291 
+Q 491.640943 88.560291 491.640943 95.387877 
+L 491.640943 246.277532 
+Q 491.640943 253.105119 498.217371 253.105119 
+z
+" clip-path="url(#p209e475309)" style="fill: #fdfcf9; stroke: #d7d1c7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 498.217371 114.846498 
+L 646.844657 114.846498 
+Q 651.776979 114.846498 651.776979 109.725808 
+L 651.776979 97.094774 
+Q 651.776979 91.974084 646.844657 91.974084 
+L 498.217371 91.974084 
+Q 493.28505 91.974084 493.28505 97.094774 
+L 493.28505 109.725808 
+Q 493.28505 114.846498 498.217371 114.846498 
+z
+" clip-path="url(#p209e475309)" style="fill: #d58a2d"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 503.149693 133.62236 
+L 531.757157 133.62236 
+Q 538.333586 133.62236 538.333586 126.794774 
+L 538.333586 120.991325 
+Q 538.333586 114.163739 531.757157 114.163739 
+L 503.149693 114.163739 
+Q 496.573264 114.163739 496.573264 120.991325 
+L 496.573264 126.794774 
+Q 496.573264 133.62236 503.149693 133.62236 
+z
+" clip-path="url(#p209e475309)" style="fill: #e9eef8; stroke: #2e4d8b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 504.7938 244.570636 
+L 518.6043 244.570636 
+Q 523.536621 244.570636 523.536621 239.449946 
+L 523.536621 233.646498 
+Q 523.536621 228.525808 518.6043 228.525808 
+L 504.7938 228.525808 
+Q 499.861479 228.525808 499.861479 233.646498 
+L 499.861479 239.449946 
+Q 499.861479 244.570636 504.7938 244.570636 
+z
+" clip-path="url(#p209e475309)" style="fill: #e9eef8; stroke: #2e4d8b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 527.8113 244.570636 
+L 541.6218 244.570636 
+Q 546.554121 244.570636 546.554121 239.449946 
+L 546.554121 233.646498 
+Q 546.554121 228.525808 541.6218 228.525808 
+L 527.8113 228.525808 
+Q 522.878979 228.525808 522.878979 233.646498 
+L 522.878979 239.449946 
+Q 522.878979 244.570636 527.8113 244.570636 
+z
+" clip-path="url(#p209e475309)" style="fill: #e9eef8; stroke: #2e4d8b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #2e4d8b" x="517.453425" y="126.303784" transform="rotate(-0 517.453425 126.303784)">KFC</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="501.834407" y="154.367837" transform="rotate(-0 501.834407 154.367837)">AI+DLV</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="501.834407" y="167.859593" transform="rotate(-0 501.834407 167.859593)">AI + Delivery</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #2e4d8b" x="501.834407" y="179.744244" transform="rotate(-0 501.834407 179.744244)">Best among 31 bundles</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="501.834407" y="198.14305" transform="rotate(-0 501.834407 198.14305)">Revenue  +4.41%</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="501.834407" y="213.505119" transform="rotate(-0 501.834407 213.505119)">Margin   +1.16 pp</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 10.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="501.834407" y="228.867187" transform="rotate(-0 501.834407 228.867187)">Score     0.377</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #2e4d8b" x="511.69905" y="238.725659" transform="rotate(-0 511.69905 238.725659)">AI</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #2e4d8b" x="534.71655" y="238.725659" transform="rotate(-0 534.71655 238.725659)">DLV</text>
+   </g>
+  </g>
+  <g id="axes_9">
+   <g id="patch_18">
+    <path d="M 688.9338 253.105119 
+L 837.561086 253.105119 
+Q 844.137514 253.105119 844.137514 246.277532 
+L 844.137514 95.387877 
+Q 844.137514 88.560291 837.561086 88.560291 
+L 688.9338 88.560291 
+Q 682.357371 88.560291 682.357371 95.387877 
+L 682.357371 246.277532 
+Q 682.357371 253.105119 688.9338 253.105119 
+z
+" clip-path="url(#p63d481d5c4)" style="fill: #fdfcf9; stroke: #d7d1c7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 688.9338 114.846498 
+L 837.561086 114.846498 
+Q 842.493407 114.846498 842.493407 109.725808 
+L 842.493407 97.094774 
+Q 842.493407 91.974084 837.561086 91.974084 
+L 688.9338 91.974084 
+Q 684.001479 91.974084 684.001479 97.094774 
+L 684.001479 109.725808 
+Q 684.001479 114.846498 688.9338 114.846498 
+z
+" clip-path="url(#p63d481d5c4)" style="fill: #556fb5"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 693.866121 133.62236 
+L 722.473586 133.62236 
+Q 729.050014 133.62236 729.050014 126.794774 
+L 729.050014 120.991325 
+Q 729.050014 114.163739 722.473586 114.163739 
+L 693.866121 114.163739 
+Q 687.289693 114.163739 687.289693 120.991325 
+L 687.289693 126.794774 
+Q 687.289693 133.62236 693.866121 133.62236 
+z
+" clip-path="url(#p63d481d5c4)" style="fill: #e9eef8; stroke: #2e4d8b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 695.510229 244.570636 
+L 709.320729 244.570636 
+Q 714.25305 244.570636 714.25305 239.449946 
+L 714.25305 233.646498 
+Q 714.25305 228.525808 709.320729 228.525808 
+L 695.510229 228.525808 
+Q 690.577907 228.525808 690.577907 233.646498 
+L 690.577907 239.449946 
+Q 690.577907 244.570636 695.510229 244.570636 
+z
+" clip-path="url(#p63d481d5c4)" style="fill: #e9eef8; stroke: #2e4d8b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 718.527729 244.570636 
+L 732.338229 244.570636 
+Q 737.27055 244.570636 737.27055 239.449946 
+L 737.27055 233.646498 
+Q 737.27055 228.525808 732.338229 228.525808 
+L 718.527729 228.525808 
+Q 713.595407 228.525808 713.595407 233.646498 
+L 713.595407 239.449946 
+Q 713.595407 244.570636 718.527729 244.570636 
+z
+" clip-path="url(#p63d481d5c4)" style="fill: #e9eef8; stroke: #2e4d8b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #2e4d8b" x="708.169854" y="126.303784" transform="rotate(-0 708.169854 126.303784)">KFC</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="692.550836" y="154.367837" transform="rotate(-0 692.550836 154.367837)">AI+DLV</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="692.550836" y="167.859593" transform="rotate(-0 692.550836 167.859593)">AI + Delivery</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #2e4d8b" x="692.550836" y="179.744244" transform="rotate(-0 692.550836 179.744244)">Best among 31 bundles</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="692.550836" y="198.14305" transform="rotate(-0 692.550836 198.14305)">Revenue  +5.88%</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="692.550836" y="213.505119" transform="rotate(-0 692.550836 213.505119)">Margin   +1.46 pp</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 10.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="692.550836" y="228.867187" transform="rotate(-0 692.550836 228.867187)">Score     0.497</text>
+   </g>
+   <g id="text_43">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #2e4d8b" x="702.415479" y="238.725659" transform="rotate(-0 702.415479 238.725659)">AI</text>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #2e4d8b" x="725.432979" y="238.725659" transform="rotate(-0 725.432979 238.725659)">DLV</text>
+   </g>
+  </g>
+  <g id="axes_10">
+   <g id="patch_23">
+    <path d="M 116.784514 454.38236 
+L 265.4118 454.38236 
+Q 271.988229 454.38236 271.988229 447.554774 
+L 271.988229 296.665119 
+Q 271.988229 289.837532 265.4118 289.837532 
+L 116.784514 289.837532 
+Q 110.208086 289.837532 110.208086 296.665119 
+L 110.208086 447.554774 
+Q 110.208086 454.38236 116.784514 454.38236 
+z
+" clip-path="url(#pceba92db44)" style="fill: #fdfcf9; stroke: #d7d1c7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 116.784514 316.123739 
+L 265.4118 316.123739 
+Q 270.344121 316.123739 270.344121 311.00305 
+L 270.344121 298.372015 
+Q 270.344121 293.251325 265.4118 293.251325 
+L 116.784514 293.251325 
+Q 111.852193 293.251325 111.852193 298.372015 
+L 111.852193 311.00305 
+Q 111.852193 316.123739 116.784514 316.123739 
+z
+" clip-path="url(#pceba92db44)" style="fill: #8aa367"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 121.716836 334.899601 
+L 150.3243 334.899601 
+Q 156.900729 334.899601 156.900729 328.072015 
+L 156.900729 322.268567 
+Q 156.900729 315.440981 150.3243 315.440981 
+L 121.716836 315.440981 
+Q 115.140407 315.440981 115.140407 322.268567 
+L 115.140407 328.072015 
+Q 115.140407 334.899601 121.716836 334.899601 
+z
+" clip-path="url(#pceba92db44)" style="fill: #f7e8ee; stroke: #a65266; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 123.360943 445.847877 
+L 137.171443 445.847877 
+Q 142.103764 445.847877 142.103764 440.727187 
+L 142.103764 434.923739 
+Q 142.103764 429.80305 137.171443 429.80305 
+L 123.360943 429.80305 
+Q 118.428621 429.80305 118.428621 434.923739 
+L 118.428621 440.727187 
+Q 118.428621 445.847877 123.360943 445.847877 
+z
+" clip-path="url(#pceba92db44)" style="fill: #f7e8ee; stroke: #a65266; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 146.378443 445.847877 
+L 160.188943 445.847877 
+Q 165.121264 445.847877 165.121264 440.727187 
+L 165.121264 434.923739 
+Q 165.121264 429.80305 160.188943 429.80305 
+L 146.378443 429.80305 
+Q 141.446121 429.80305 141.446121 434.923739 
+L 141.446121 440.727187 
+Q 141.446121 445.847877 146.378443 445.847877 
+z
+" clip-path="url(#pceba92db44)" style="fill: #f7e8ee; stroke: #a65266; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_45">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #a65266" x="136.020568" y="327.581025" transform="rotate(-0 136.020568 327.581025)">Pizza Hut</text>
+   </g>
+   <g id="text_46">
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="120.40155" y="355.645078" transform="rotate(-0 120.40155 355.645078)">PH+DLV</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="120.40155" y="369.136835" transform="rotate(-0 120.40155 369.136835)">PH ownership + Delivery</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #a65266" x="120.40155" y="381.021485" transform="rotate(-0 120.40155 381.021485)">Best among 31 bundles</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="120.40155" y="399.420291" transform="rotate(-0 120.40155 399.420291)">Revenue  +6.94%</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="120.40155" y="414.78236" transform="rotate(-0 120.40155 414.78236)">Margin   +1.47 pp</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 10.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="120.40155" y="430.144429" transform="rotate(-0 120.40155 430.144429)">Score     0.541</text>
+   </g>
+   <g id="text_52">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #a65266" x="130.266193" y="440.002901" transform="rotate(-0 130.266193 440.002901)">PH</text>
+   </g>
+   <g id="text_53">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #a65266" x="153.283693" y="440.002901" transform="rotate(-0 153.283693 440.002901)">DLV</text>
+   </g>
+  </g>
+  <g id="axes_11">
+   <g id="patch_28">
+    <path d="M 307.500943 454.38236 
+L 456.128229 454.38236 
+Q 462.704657 454.38236 462.704657 447.554774 
+L 462.704657 296.665119 
+Q 462.704657 289.837532 456.128229 289.837532 
+L 307.500943 289.837532 
+Q 300.924514 289.837532 300.924514 296.665119 
+L 300.924514 447.554774 
+Q 300.924514 454.38236 307.500943 454.38236 
+z
+" clip-path="url(#pfc6c52e5f5)" style="fill: #fdfcf9; stroke: #d7d1c7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 307.500943 316.123739 
+L 456.128229 316.123739 
+Q 461.06055 316.123739 461.06055 311.00305 
+L 461.06055 298.372015 
+Q 461.06055 293.251325 456.128229 293.251325 
+L 307.500943 293.251325 
+Q 302.568621 293.251325 302.568621 298.372015 
+L 302.568621 311.00305 
+Q 302.568621 316.123739 307.500943 316.123739 
+z
+" clip-path="url(#pfc6c52e5f5)" style="fill: #c64a4a"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 312.433264 334.899601 
+L 341.040729 334.899601 
+Q 347.617157 334.899601 347.617157 328.072015 
+L 347.617157 322.268567 
+Q 347.617157 315.440981 341.040729 315.440981 
+L 312.433264 315.440981 
+Q 305.856836 315.440981 305.856836 322.268567 
+L 305.856836 328.072015 
+Q 305.856836 334.899601 312.433264 334.899601 
+z
+" clip-path="url(#pfc6c52e5f5)" style="fill: #f7e8ee; stroke: #a65266; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 314.077371 445.847877 
+L 327.887871 445.847877 
+Q 332.820193 445.847877 332.820193 440.727187 
+L 332.820193 434.923739 
+Q 332.820193 429.80305 327.887871 429.80305 
+L 314.077371 429.80305 
+Q 309.14505 429.80305 309.14505 434.923739 
+L 309.14505 440.727187 
+Q 309.14505 445.847877 314.077371 445.847877 
+z
+" clip-path="url(#pfc6c52e5f5)" style="fill: #f7e8ee; stroke: #a65266; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 337.094871 445.847877 
+L 350.905371 445.847877 
+Q 355.837693 445.847877 355.837693 440.727187 
+L 355.837693 434.923739 
+Q 355.837693 429.80305 350.905371 429.80305 
+L 337.094871 429.80305 
+Q 332.16255 429.80305 332.16255 434.923739 
+L 332.16255 440.727187 
+Q 332.16255 445.847877 337.094871 445.847877 
+z
+" clip-path="url(#pfc6c52e5f5)" style="fill: #f7e8ee; stroke: #a65266; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_54">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #a65266" x="326.736996" y="327.581025" transform="rotate(-0 326.736996 327.581025)">Pizza Hut</text>
+   </g>
+   <g id="text_55">
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="311.117979" y="355.645078" transform="rotate(-0 311.117979 355.645078)">MEM+PH</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="311.117979" y="369.186639" transform="rotate(-0 311.117979 369.186639)">Membership + PH ownership</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #a65266" x="311.117979" y="381.021485" transform="rotate(-0 311.117979 381.021485)">Best among 31 bundles</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="311.117979" y="399.420291" transform="rotate(-0 311.117979 399.420291)">Revenue  +7.63%</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="311.117979" y="414.78236" transform="rotate(-0 311.117979 414.78236)">Margin   +1.68 pp</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 10.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="311.117979" y="430.144429" transform="rotate(-0 311.117979 430.144429)">Score     0.620</text>
+   </g>
+   <g id="text_61">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #a65266" x="320.982621" y="440.002901" transform="rotate(-0 320.982621 440.002901)">MEM</text>
+   </g>
+   <g id="text_62">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #a65266" x="344.000121" y="440.002901" transform="rotate(-0 344.000121 440.002901)">PH</text>
+   </g>
+  </g>
+  <g id="axes_12">
+   <g id="patch_33">
+    <path d="M 498.217371 454.38236 
+L 646.844657 454.38236 
+Q 653.421086 454.38236 653.421086 447.554774 
+L 653.421086 296.665119 
+Q 653.421086 289.837532 646.844657 289.837532 
+L 498.217371 289.837532 
+Q 491.640943 289.837532 491.640943 296.665119 
+L 491.640943 447.554774 
+Q 491.640943 454.38236 498.217371 454.38236 
+z
+" clip-path="url(#pce0f4083de)" style="fill: #fdfcf9; stroke: #d7d1c7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 498.217371 316.123739 
+L 646.844657 316.123739 
+Q 651.776979 316.123739 651.776979 311.00305 
+L 651.776979 298.372015 
+Q 651.776979 293.251325 646.844657 293.251325 
+L 498.217371 293.251325 
+Q 493.28505 293.251325 493.28505 298.372015 
+L 493.28505 311.00305 
+Q 493.28505 316.123739 498.217371 316.123739 
+z
+" clip-path="url(#pce0f4083de)" style="fill: #d58a2d"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 503.149693 334.899601 
+L 531.757157 334.899601 
+Q 538.333586 334.899601 538.333586 328.072015 
+L 538.333586 322.268567 
+Q 538.333586 315.440981 531.757157 315.440981 
+L 503.149693 315.440981 
+Q 496.573264 315.440981 496.573264 322.268567 
+L 496.573264 328.072015 
+Q 496.573264 334.899601 503.149693 334.899601 
+z
+" clip-path="url(#pce0f4083de)" style="fill: #f7e8ee; stroke: #a65266; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 504.7938 445.847877 
+L 518.6043 445.847877 
+Q 523.536621 445.847877 523.536621 440.727187 
+L 523.536621 434.923739 
+Q 523.536621 429.80305 518.6043 429.80305 
+L 504.7938 429.80305 
+Q 499.861479 429.80305 499.861479 434.923739 
+L 499.861479 440.727187 
+Q 499.861479 445.847877 504.7938 445.847877 
+z
+" clip-path="url(#pce0f4083de)" style="fill: #f7e8ee; stroke: #a65266; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 527.8113 445.847877 
+L 541.6218 445.847877 
+Q 546.554121 445.847877 546.554121 440.727187 
+L 546.554121 434.923739 
+Q 546.554121 429.80305 541.6218 429.80305 
+L 527.8113 429.80305 
+Q 522.878979 429.80305 522.878979 434.923739 
+L 522.878979 440.727187 
+Q 522.878979 445.847877 527.8113 445.847877 
+z
+" clip-path="url(#pce0f4083de)" style="fill: #f7e8ee; stroke: #a65266; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_63">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #a65266" x="517.453425" y="327.581025" transform="rotate(-0 517.453425 327.581025)">Pizza Hut</text>
+   </g>
+   <g id="text_64">
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="501.834407" y="355.645078" transform="rotate(-0 501.834407 355.645078)">PH+DLV</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="501.834407" y="369.136835" transform="rotate(-0 501.834407 369.136835)">PH ownership + Delivery</text>
+   </g>
+   <g id="text_66">
+    <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #a65266" x="501.834407" y="381.021485" transform="rotate(-0 501.834407 381.021485)">Best among 31 bundles</text>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="501.834407" y="399.420291" transform="rotate(-0 501.834407 399.420291)">Revenue  +8.48%</text>
+   </g>
+   <g id="text_68">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="501.834407" y="414.78236" transform="rotate(-0 501.834407 414.78236)">Margin   +1.76 pp</text>
+   </g>
+   <g id="text_69">
+    <text style="font-size: 10.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="501.834407" y="430.144429" transform="rotate(-0 501.834407 430.144429)">Score     0.687</text>
+   </g>
+   <g id="text_70">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #a65266" x="511.69905" y="440.002901" transform="rotate(-0 511.69905 440.002901)">PH</text>
+   </g>
+   <g id="text_71">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #a65266" x="534.71655" y="440.002901" transform="rotate(-0 534.71655 440.002901)">DLV</text>
+   </g>
+  </g>
+  <g id="axes_13">
+   <g id="patch_38">
+    <path d="M 688.9338 454.38236 
+L 837.561086 454.38236 
+Q 844.137514 454.38236 844.137514 447.554774 
+L 844.137514 296.665119 
+Q 844.137514 289.837532 837.561086 289.837532 
+L 688.9338 289.837532 
+Q 682.357371 289.837532 682.357371 296.665119 
+L 682.357371 447.554774 
+Q 682.357371 454.38236 688.9338 454.38236 
+z
+" clip-path="url(#pf3a19d3f9c)" style="fill: #fdfcf9; stroke: #d7d1c7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 688.9338 316.123739 
+L 837.561086 316.123739 
+Q 842.493407 316.123739 842.493407 311.00305 
+L 842.493407 298.372015 
+Q 842.493407 293.251325 837.561086 293.251325 
+L 688.9338 293.251325 
+Q 684.001479 293.251325 684.001479 298.372015 
+L 684.001479 311.00305 
+Q 684.001479 316.123739 688.9338 316.123739 
+z
+" clip-path="url(#pf3a19d3f9c)" style="fill: #556fb5"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 693.866121 334.899601 
+L 722.473586 334.899601 
+Q 729.050014 334.899601 729.050014 328.072015 
+L 729.050014 322.268567 
+Q 729.050014 315.440981 722.473586 315.440981 
+L 693.866121 315.440981 
+Q 687.289693 315.440981 687.289693 322.268567 
+L 687.289693 328.072015 
+Q 687.289693 334.899601 693.866121 334.899601 
+z
+" clip-path="url(#pf3a19d3f9c)" style="fill: #f7e8ee; stroke: #a65266; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 695.510229 445.847877 
+L 709.320729 445.847877 
+Q 714.25305 445.847877 714.25305 440.727187 
+L 714.25305 434.923739 
+Q 714.25305 429.80305 709.320729 429.80305 
+L 695.510229 429.80305 
+Q 690.577907 429.80305 690.577907 434.923739 
+L 690.577907 440.727187 
+Q 690.577907 445.847877 695.510229 445.847877 
+z
+" clip-path="url(#pf3a19d3f9c)" style="fill: #f7e8ee; stroke: #a65266; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_42">
+    <path d="M 718.527729 445.847877 
+L 732.338229 445.847877 
+Q 737.27055 445.847877 737.27055 440.727187 
+L 737.27055 434.923739 
+Q 737.27055 429.80305 732.338229 429.80305 
+L 718.527729 429.80305 
+Q 713.595407 429.80305 713.595407 434.923739 
+L 713.595407 440.727187 
+Q 713.595407 445.847877 718.527729 445.847877 
+z
+" clip-path="url(#pf3a19d3f9c)" style="fill: #f7e8ee; stroke: #a65266; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_72">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #a65266" x="708.169854" y="327.581025" transform="rotate(-0 708.169854 327.581025)">Pizza Hut</text>
+   </g>
+   <g id="text_73">
+    <text style="font-weight: 700; font-size: 15.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="692.550836" y="355.645078" transform="rotate(-0 692.550836 355.645078)">AI+PH</text>
+   </g>
+   <g id="text_74">
+    <text style="font-size: 8.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="692.550836" y="369.186639" transform="rotate(-0 692.550836 369.186639)">AI + PH ownership</text>
+   </g>
+   <g id="text_75">
+    <text style="font-size: 8.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #a65266" x="692.550836" y="381.021485" transform="rotate(-0 692.550836 381.021485)">Best among 31 bundles</text>
+   </g>
+   <g id="text_76">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="692.550836" y="399.420291" transform="rotate(-0 692.550836 399.420291)">Revenue  +9.18%</text>
+   </g>
+   <g id="text_77">
+    <text style="font-size: 11.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #242424" x="692.550836" y="414.78236" transform="rotate(-0 692.550836 414.78236)">Margin   +1.75 pp</text>
+   </g>
+   <g id="text_78">
+    <text style="font-size: 10.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start; fill: #6c6963" x="692.550836" y="430.144429" transform="rotate(-0 692.550836 430.144429)">Score     0.709</text>
+   </g>
+   <g id="text_79">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #a65266" x="702.415479" y="440.002901" transform="rotate(-0 702.415479 440.002901)">AI</text>
+   </g>
+   <g id="text_80">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #a65266" x="725.432979" y="440.002901" transform="rotate(-0 725.432979 440.002901)">PH</text>
+   </g>
+  </g>
+  <g id="axes_14">
+   <g id="text_81">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #2e4d8b" transform="translate(31.918275 188.985711) rotate(-90)">KFC</text>
+   </g>
+   <g id="text_82">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #a65266" transform="translate(31.918275 370.766099) rotate(-90)">Pizza Hut</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p18d7036757">
+   <rect x="108.8928" y="13.934774" width="736.56" height="40.965517"/>
+  </clipPath>
+  <clipPath id="p83870443d7">
+   <rect x="108.8928" y="85.487877" width="164.410714" height="170.689655"/>
+  </clipPath>
+  <clipPath id="p24e135b4e3">
+   <rect x="299.609229" y="85.487877" width="164.410714" height="170.689655"/>
+  </clipPath>
+  <clipPath id="p209e475309">
+   <rect x="490.325657" y="85.487877" width="164.410714" height="170.689655"/>
+  </clipPath>
+  <clipPath id="p63d481d5c4">
+   <rect x="681.042086" y="85.487877" width="164.410714" height="170.689655"/>
+  </clipPath>
+  <clipPath id="pceba92db44">
+   <rect x="108.8928" y="286.765119" width="164.410714" height="170.689655"/>
+  </clipPath>
+  <clipPath id="pfc6c52e5f5">
+   <rect x="299.609229" y="286.765119" width="164.410714" height="170.689655"/>
+  </clipPath>
+  <clipPath id="pce0f4083de">
+   <rect x="490.325657" y="286.765119" width="164.410714" height="170.689655"/>
+  </clipPath>
+  <clipPath id="pf3a19d3f9c">
+   <rect x="681.042086" y="286.765119" width="164.410714" height="170.689655"/>
+  </clipPath>
+ </defs>
+</svg>

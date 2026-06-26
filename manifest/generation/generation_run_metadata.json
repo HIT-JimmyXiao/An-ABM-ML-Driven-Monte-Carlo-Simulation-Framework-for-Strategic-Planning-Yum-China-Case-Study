@@ -1,0 +1,14 @@
+{
+  "module": "Generation and Monte Carlo",
+  "raw_condition_rows": 9600,
+  "input_rows": 3520,
+  "generator_method": "conditional_residual_sampler_v2",
+  "scenario_count": 8,
+  "report": "C:\\Users\\jimmy\\Desktop\\大三资料\\大三资料下\\战略与商业智能\\final\\manifest\\generation\\generation_monte_carlo_report.md",
+  "figures": [
+    "C:\\Users\\jimmy\\Desktop\\大三资料\\大三资料下\\战略与商业智能\\final\\manifest\\generation\\figures\\generation_success_probability_distribution.png",
+    "C:\\Users\\jimmy\\Desktop\\大三资料\\大三资料下\\战略与商业智能\\final\\manifest\\generation\\figures\\generation_growth_margin_frontier.png",
+    "C:\\Users\\jimmy\\Desktop\\大三资料\\大三资料下\\战略与商业智能\\final\\manifest\\generation\\figures\\generation_scenario_recommendation_heatmap.png",
+    "C:\\Users\\jimmy\\Desktop\\大三资料\\大三资料下\\战略与商业智能\\final\\manifest\\generation\\figures\\generation_driver_success_correlation.png"
+  ]
+}
